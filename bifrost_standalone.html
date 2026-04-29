@@ -1,0 +1,3804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BifrostEco — One Codebase. Native Everywhere.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-dark: #0a0b0f;
+      --bg-dark-2: #101218;
+      --bg-soft: #fafafa;
+      --bg-subtle: #f5f5f7;
+      --border: #e8e8ec;
+      --border-dark: #1f2128;
+      --border-dark-2: #2a2d36;
+      --text: #0a0b0f;
+      --text-2: #44464f;
+      --text-3: #7c7e88;
+      --text-dark: #ffffff;
+      --text-dark-2: #a8abb4;
+      --text-dark-3: #6a6d76;
+      --brand-grad: linear-gradient(135deg, #3dd6f5 0%, #ff4eb8 50%, #a257ff 100%);
+      --brand-grad-flat: linear-gradient(90deg, #3dd6f5, #ff4eb8, #a257ff);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    #root { min-height: 100vh; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+  <script type="text/babel" data-presets="react">
+// Bilingual copy — English primary, Chinese toggle
+const I18N = {
+  en: {
+    nav: {
+      products: 'Products',
+      docs: 'Docs',
+      about: 'About',
+      cta: 'Get Started',
+      productsSub: ['Multiplatform', 'Tools'],
+      docsSub: ["What's new", 'Guide', 'GitCode', 'GitHub', 'API'],
+      aboutSub: ['Team', 'Careers'],
+    },
+    hero: {
+      eyebrow: 'KMP / CMP infrastructure for HarmonyOS',
+      title1: 'One Codebase.',
+      title2: 'Native Everywhere.',
+      sub: 'Full-stack KMP/CMP infrastructure for HarmonyOS — from compiler to rendering engine. Built-in LLVM pipeline, dual rendering backends, 6,000+ native API wrappers. Ship across Android, iOS, HarmonyOS, Desktop & Web.',
+      ctaPrimary: 'Join the community',
+      ctaSecondary: 'Learn more',
+    },
+    features: {
+      eyebrow: '// Why Bifrost',
+      title: 'Infrastructure, not a wrapper.',
+      sub: 'Four layers engineered for production. From IDE plugin to native binary — every piece built in-house.',
+      cta: 'Get started',
+      cards: [
+        {
+          tag: '01 / Compiler',
+          title: 'Compiler & Toolchain',
+          tagline: 'IDE to native binary, 40% faster end-to-end.',
+          body: '',
+        },
+        {
+          tag: '02 / Bridge',
+          title: 'Native API Bridge',
+          tagline: '6,000+ APIs wrapped. Crash-safe on older devices.',
+          body: '',
+        },
+        {
+          tag: '03 / Render',
+          title: 'CMP Rendering Engine',
+          tagline: 'Dual-pipeline rendering. Native experience.',
+          body: '',
+        },
+        {
+          tag: '04 / AI',
+          title: 'AI Engineering Assistant',
+          tagline: 'Not just code gen — AI across your entire workflow.',
+          body: '',
+          preview: true,
+        },
+      ],
+    },
+    partners: {
+      title: 'Powering production apps at leading companies',
+      sub: 'Trusted by **+ enterprises shipping KMP on HarmonyOS.',
+    },
+    stats: {
+      eyebrow: '// By the numbers',
+      items: [
+        { value: '1k+', label: 'GitHub Stars' },
+        { value: '500+', label: 'Developers' },
+        { value: '6,000+', label: 'Native APIs Wrapped' },
+        { value: '210+', label: 'Ecosystem Libraries' },
+        { value: '40%', label: 'Faster Incremental Builds' },
+        { value: '8', label: 'Android Studio Versions' },
+      ],
+    },
+    community: {
+      title: 'Build once.',
+      title2: 'Ship everywhere.',
+      sub: 'Open source. Active community. Production-grade from day one.',
+      cta: 'Join the community',
+      cta2: 'Read the docs',
+    },
+    footer: {
+      tagline: 'KMP / CMP infrastructure for HarmonyOS.',
+      cols: [
+        { h: 'Product', items: ['Multiplatform', 'Tools'] },
+        { h: 'Developers', items: ['Docs', 'API Reference', 'GitHub', 'GitCode'] },
+        { h: 'Company', items: ['About', 'Team', 'Careers', 'Contact'] },
+      ],
+      contact: 'official@bifrosteco.com  hr@bifrosteco.com',
+      copy: 'Copyright © 江苏卓易信息科技股份有限公司 2008–2026',
+    },
+  },
+  zh: {
+    nav: {
+      products: '产品',
+      docs: '文档',
+      about: '关于我们',
+      cta: '开始',
+      productsSub: ['跨平台框架', '工具'],
+      docsSub: ['最新', '指引', 'GitCode', 'GitHub', 'API'],
+      aboutSub: ['团队', '招聘'],
+    },
+    hero: {
+      eyebrow: '鸿蒙化 KMP / CMP 基础设施',
+      title1: '一套代码，',
+      title2: '多端原生。',
+      sub: '从编译器到渲染引擎，全栈级 KMP / CMP 鸿蒙基础设施。内置 LLVM 编译流水线、双渲染管道、6,000+ 原生 API 封装，一套代码发布 Android、iOS、HarmonyOS、桌面与 Web。',
+      ctaPrimary: '加入社区',
+      ctaSecondary: '了解更多',
+    },
+    features: {
+      eyebrow: '// 为什么选择 Bifrost',
+      title: '不是框架封装，是基础设施。',
+      sub: '四层为生产环境而设计的架构。从 IDE 插件到原生二进制 —— 全部自研。',
+      cta: '开始使用',
+      cards: [
+        {
+          tag: '01 / 编译器',
+          title: '编译器与工具链',
+          tagline: '从 IDE 到原生二进制，全链路 40% 提速。',
+          body: '',
+        },
+        {
+          tag: '02 / 桥接',
+          title: '原生 API 桥接',
+          tagline: '6,000+ 函数封装，低版本安全保护。',
+          body: '',
+        },
+        {
+          tag: '03 / 渲染',
+          title: 'CMP 渲染引擎',
+          tagline: '双管道渲染，原生体验。',
+          body: '',
+        },
+        {
+          tag: '04 / AI',
+          title: 'AI 工程助手',
+          tagline: '不只写代码，而是参与整个开发流程。',
+          body: '',
+          preview: true,
+        },
+      ],
+    },
+    partners: {
+      title: '赋能领先企业的生产应用',
+      sub: '受到 **+ 家企业的信任，在鸿蒙上构建 KMP。',
+    },
+    stats: {
+      eyebrow: '// 数据概览',
+      items: [
+        { value: '1k+', label: 'GitHub Stars' },
+        { value: '500+', label: '开发者' },
+        { value: '6,000+', label: '原生 API 封装' },
+        { value: '210+', label: '生态库' },
+        { value: '40%', label: '增量编译提速' },
+        { value: '8', label: '适配 AS 版本' },
+      ],
+    },
+    community: {
+      title: '构建一次，',
+      title2: '随处运行。',
+      sub: '开源、社区活跃、面向生产环境。',
+      cta: '加入社区',
+      cta2: '阅读文档',
+    },
+    footer: {
+      tagline: '鸿蒙化 KMP / CMP 基础设施。',
+      cols: [
+        { h: '产品', items: ['跨平台框架', '工具'] },
+        { h: '开发者', items: ['文档', 'API 参考', 'GitHub', 'GitCode'] },
+        { h: '公司', items: ['关于', '团队', '招聘', '联系我们'] },
+      ],
+      contact: 'official@bifrosteco.com  hr@bifrosteco.com',
+      copy: 'Copyright © 江苏卓易信息科技股份有限公司 2008–2026',
+    },
+  },
+};
+
+window.I18N = I18N;
+
+// ─── Products page ─────────────────────────────────────────
+const I18N_PRODUCTS = {
+  en: {
+    hero: {
+      eyebrow: '// Bifrost Multiplatform',
+      title1: 'Take your apps',
+      title2: 'truly cross-platform.',
+      sub: 'Build once with KMP. Ship native apps across Android, iOS, HarmonyOS, Desktop & Web.',
+      ctaPrimary: 'Get Started',
+      ctaSecondary: 'View on GitCode',
+    },
+    showcase: {
+      eyebrow: '// Platforms',
+      title: 'Ship Native Everywhere.',
+      sub: 'Real native binaries. Real platform reach. Not a web shell — not a VM.',
+      items: [
+        { k: 'android', name: 'Android', desc: 'Native Kotlin/JVM target, zero overhead. Full Material 3 support.', tags: ['Kotlin/JVM', 'Material 3'] },
+        { k: 'ios', name: 'iOS', desc: 'Kotlin/Native → LLVM ARM64 binary, direct SwiftUI bridging.', tags: ['Kotlin/Native', 'ARM64', 'SwiftUI bridge'] },
+        { k: 'harmony', name: 'HarmonyOS', desc: 'Dual-arch targets (arm64 + x64). 6,000+ wrapped APIs with weak-symbol safety. Dual rendering: Skia self-render / ArkUI native.', tags: ['ohos_arm64', 'ohos_x64', '6000+ APIs', 'Dual-render'], flagship: true },
+        { k: 'desktop', name: 'Desktop', desc: 'Native binaries via Kotlin/Native. Windows, macOS, Linux.', tags: ['macOS', 'Windows', 'Linux'] },
+        { k: 'web', name: 'Web', desc: 'Kotlin/JS + Compose HTML. Shared business logic, web-native UI.', tags: [] },
+      ],
+    },
+    why: {
+      eyebrow: '// Why Bifrost',
+      title: 'One codebase.',
+      title2: 'Five layers deep.',
+      sub: 'Not a framework wrapper. Full-stack infrastructure — every layer engineered in-house.',
+      cards: [
+        {
+          idx: '01',
+          kicker: 'Compiler & Toolchain',
+          tagline: 'IDE to native binary, 40% faster end-to-end.',
+          body: 'Bifrost ships as an Android Studio plugin (8 AS versions), with auto-synced project model, LLDB debugging on HarmonyOS devices (2×+ faster), HiLog + FaultLog integration, and ArkTS LSP support. Under the hood: a full LLVM 19.1 compilation pipeline (IR → LLVM IR → .so/.a/.kexe) targeting ohos_arm64 + ohos_x64. Three-layer caching (Gradle + per-klib + gc-sections) delivers 40% faster rebuilds on a 368K-line, 28-module project (46s → 29s).',
+          stats: [
+            { v: '8', l: 'AS versions' },
+            { v: '29s', l: 'Build time' },
+            { v: '40%', l: 'Faster rebuilds' },
+          ],
+          visual: 'buildChart',
+        },
+        {
+          idx: '02',
+          kicker: 'Native API Bridge',
+          tagline: '6,000+ APIs wrapped. Crash-safe on older devices.',
+          body: 'Bifrost ships as an Android Studio plugin (8 AS versions), with auto-synced project model, LLDB debugging on HarmonyOS devices (2×+ faster), HiLog + FaultLog integration, and ArkTS LSP support. Under the hood: a full LLVM 19.1 compilation pipeline (IR → LLVM IR → .so/.a/.kexe) targeting ohos_arm64 + ohos_x64. Three-layer caching (Gradle + per-klib + gc-sections) delivers 40% faster rebuilds on a 368K-line, 28-module project (46s → 29s).',
+          stats: [
+            { v: '6,000+', l: 'Native APIs' },
+            { v: '100%', l: 'HarmonyOS SDK coverage' },
+            { v: '0', l: 'Low-version crashes' },
+          ],
+          visual: 'apiMatrix',
+        },
+        {
+          idx: '03',
+          kicker: 'CMP Rendering Engine',
+          tagline: 'Dual-pipeline rendering. Native experience.',
+          body: 'Two rendering paths: Skia self-rendering (EGL + frame callback, decoupled from system UI) and OS native rendering (ArkUI RenderNode, integrated with HarmonyOS UI system). XComponent provides the native container; libComponentXUI.so handles initialization, frame callbacks, and lifecycle bridging. Material 3 and Navigation component libraries fully adapted.',
+          stats: [
+            { v: '2', l: 'Pipelines' },
+            { v: '60', l: 'fps target' },
+            { v: 'M3', l: 'Component-ready' },
+          ],
+          visual: 'dualPipeline',
+        },
+        {
+          idx: '04',
+          kicker: 'AI Engineering Assistant',
+          badge: 'Preview',
+          tagline: 'Not just code gen — AI across your entire workflow.',
+          body: 'Natural-language commands for compile, run, debug, crash-log analysis, and performance tracing. Design-to-code for CMP/KMP, legacy Android-to-multiplatform migration. Modular Skills system encapsulates dev knowledge into reusable units, ensuring AI-generated solutions are production-ready.',
+          stats: [
+            { v: '5+', l: 'Workflow stages' },
+            { v: 'Skills', l: 'Modular system' },
+            { v: 'Prod', l: 'Ready output' },
+          ],
+          visual: 'aiFlow',
+        },
+      ],
+      cta: 'Get started',
+    },
+    arch: {
+      eyebrow: '// Architecture',
+      title: 'One Codebase,',
+      title2: 'Five Layers Deep.',
+      sub: 'Compile → Bridge → Render → Native. Not a wrapper — full-stack infrastructure.',
+      layers: [
+        { n: 'L.01', name: 'Shared Kotlin Code', sub: 'commonMain', detail: 'Your business logic. Written once.' },
+        { n: 'L.02', name: 'Bifrost Compiler Pipeline', sub: 'LLVM 19.1', detail: 'IR → LLVM IR → .so / .a / .kexe' },
+        { n: 'L.03', name: 'CAPI Bridge', sub: '6,000+ APIs', detail: 'HarmonyOS SDK, weak-symbol safe.' },
+        { n: 'L.04', name: 'Rendering Engine', sub: 'Skia / ArkUI', detail: 'Dual pipeline, XComponent native container.' },
+        { n: 'L.05', name: 'Five Native Platforms', sub: 'Android · iOS · HarmonyOS · Desktop · Web', detail: 'Native artifacts. Platform-grade experience.' },
+      ],
+    },
+    tryNow: {
+      eyebrow: '// Try Bifrost now',
+      title: 'Try Bifrost now.',
+      sub: 'Download the Android Studio plugin for your platform. Apache 2.0.',
+      mac: { os: 'macOS', arch: 'Universal · Apple Silicon + Intel', size: '48 MB', label: 'Download for macOS' },
+      win: { os: 'Windows', arch: 'x64 · Windows 10+', size: '52 MB', label: 'Download for Windows' },
+      note: 'Linux build available via JetBrains Marketplace. See docs for IntelliJ IDEA setup.',
+    },
+  },
+  zh: {
+    hero: {
+      eyebrow: '// Bifrost 跨平台框架',
+      title1: '让你的应用',
+      title2: '真正跨越平台。',
+      sub: '用 KMP 一次构建，原生应用随处运行 —— Android、iOS、HarmonyOS、桌面和网页。',
+      ctaPrimary: '开始使用',
+      ctaSecondary: '查看 GitCode',
+    },
+    showcase: {
+      eyebrow: '// 平台展示',
+      title: '原生交付，全平台抵达。',
+      sub: '真实的原生二进制，真实的平台触达 —— 不是 WebView 壳，不是虚拟机。',
+      items: [
+        { k: 'android', name: 'Android', desc: '原生 Kotlin/JVM，零开销。完整 Material 3 支持。', tags: ['Kotlin/JVM', 'Material 3'] },
+        { k: 'ios', name: 'iOS', desc: 'Kotlin/Native → LLVM ARM64，直接 SwiftUI 桥接。', tags: ['Kotlin/Native', 'ARM64', 'SwiftUI 桥接'] },
+        { k: 'harmony', name: 'HarmonyOS', desc: 'ohos_arm64 + ohos_x64 双架构。6,000+ CAPI 封装，弱符号保护。双渲染管道：Skia 自渲染 / ArkUI 原生。', tags: ['ohos_arm64', 'ohos_x64', '6000+ API', '双渲染'], flagship: true },
+        { k: 'desktop', name: 'Desktop', desc: '原生二进制，Windows / macOS / Linux。', tags: ['macOS', 'Windows', 'Linux'] },
+        { k: 'web', name: 'Web', desc: 'Kotlin/JS + Compose HTML。共享业务逻辑，Web 原生 UI。', tags: [] },
+      ],
+    },
+    why: {
+      eyebrow: '// 为什么选择 Bifrost',
+      title: '一套代码，',
+      title2: '五层抵达。',
+      sub: '不是框架封装，是全栈基础设施 —— 每一层都自研。',
+      cards: [
+        {
+          idx: '01',
+          kicker: '编译器与工具链',
+          tagline: '从 IDE 到原生二进制，全链路 40% 提速。',
+          body: 'Bifrost 插件嵌入 Android Studio（适配 8 个 AS 版本），提供工程模型同步、LLDB 调试直连鸿蒙设备（2×+ 性能提升）、HiLog + FaultLog 日志集成、ArkTS LSP 语言支持。底层基于 LLVM 19.1 的全链路编译管线（IR → LLVM IR → .so/.a/.kexe），支持 ohos_arm64 + ohos_x64 双架构。三层缓存体系（Gradle + per-klib + gc-sections）在 36.8 万行工程中实测构建提速 40%（46s → 29s）。',
+          stats: [
+            { v: '8', l: 'AS 版本' },
+            { v: '29s', l: '构建时长' },
+            { v: '40%', l: '增量提速' },
+          ],
+          visual: 'buildChart',
+        },
+        {
+          idx: '02',
+          kicker: '原生 API 桥接',
+          tagline: '6,000+ 函数封装，低版本安全保护。',
+          body: 'Bifrost 插件嵌入 Android Studio（适配 8 个 AS 版本），提供工程模型同步、LLDB 调试直连鸿蒙设备（2×+ 性能提升）、HiLog + FaultLog 日志集成、ArkTS LSP 语言支持。底层基于 LLVM 19.1 的全链路编译管线（IR → LLVM IR → .so/.a/.kexe），支持 ohos_arm64 + ohos_x64 双架构。三层缓存体系（Gradle + per-klib + gc-sections）在 36.8 万行工程中实测构建提速 40%（46s → 29s）。',
+          stats: [
+            { v: '6,000+', l: '原生 API' },
+            { v: '100%', l: 'HarmonyOS SDK 覆盖' },
+            { v: '0', l: '低版本崩溃' },
+          ],
+          visual: 'apiMatrix',
+        },
+        {
+          idx: '03',
+          kicker: 'CMP 渲染引擎',
+          tagline: '双管道渲染，原生体验。',
+          body: '提供两种渲染路径：Skia 自渲染（EGL + 帧回调，与系统 UI 解耦）和 OS 原生渲染（ArkUI RenderNode，与鸿蒙原生 UI 体系打通）。通过 XComponent 提供原生容器，libComponentXUI.so 负责初始化、帧回调注册和生命周期桥接。Material 3、Navigation 组件库已全量适配。',
+          stats: [
+            { v: '2', l: '渲染管道' },
+            { v: '60', l: 'fps 目标' },
+            { v: 'M3', l: '组件就绪' },
+          ],
+          visual: 'dualPipeline',
+        },
+        {
+          idx: '04',
+          kicker: 'AI 工程助手',
+          badge: 'Preview',
+          tagline: '不只写代码，而是参与整个开发流程。',
+          body: '自然语言命令完成编译、运行、调试、崩溃日志分析、性能 trace。设计图转 CMP/KMP 代码、存量 Android 代码迁移为跨平台架构。基于 Skills 系统将开发知识封装为可复用能力单元，确保 AI 生成方案可直接用于生产环境。',
+          stats: [
+            { v: '5+', l: '流程环节' },
+            { v: 'Skills', l: '模块化系统' },
+            { v: 'Prod', l: '生产就绪' },
+          ],
+          visual: 'aiFlow',
+        },
+      ],
+      cta: '开始使用',
+    },
+    arch: {
+      eyebrow: '// 架构',
+      title: '一套代码，',
+      title2: '五层抵达。',
+      sub: '编译 → 桥接 → 渲染 → 原生。不是框架封装，是全栈基础设施。',
+      layers: [
+        { n: 'L.01', name: 'Shared Kotlin Code', sub: 'commonMain', detail: '业务逻辑，一次编写。' },
+        { n: 'L.02', name: 'Bifrost 编译流水线', sub: 'LLVM 19.1', detail: 'IR → LLVM IR → .so / .a / .kexe' },
+        { n: 'L.03', name: 'CAPI 桥接', sub: '6,000+ API', detail: 'HarmonyOS SDK，弱符号安全。' },
+        { n: 'L.04', name: '渲染引擎', sub: 'Skia / ArkUI', detail: '双管道，XComponent 原生容器。' },
+        { n: 'L.05', name: '五端原生平台', sub: 'Android · iOS · HarmonyOS · Desktop · Web', detail: '原生产物，平台级体验。' },
+      ],
+    },
+    tryNow: {
+      eyebrow: '// 立即试用',
+      title: '立即试用 Bifrost。',
+      sub: '下载对应平台的 Android Studio 插件。Apache 2.0 开源。',
+      mac: { os: 'macOS', arch: '通用版 · Apple Silicon + Intel', size: '48 MB', label: '下载 macOS 版' },
+      win: { os: 'Windows', arch: 'x64 · Windows 10+', size: '52 MB', label: '下载 Windows 版' },
+      note: 'Linux 版本可通过 JetBrains Marketplace 获取，IntelliJ IDEA 配置详见文档。',
+    },
+  },
+};
+
+window.I18N_PRODUCTS = I18N_PRODUCTS;
+
+// ─── Docs page ─────────────────────────────────────────────
+const I18N_DOCS = {
+  en: {
+    searchPlaceholder: 'Search docs...',
+    kbd: '⌘K',
+    sidebar: [
+      {
+        group: 'Getting Started',
+        items: [
+          { k: 'intro', label: 'Introduction' },
+          { k: 'quickstart', label: 'Quickstart', active: true },
+          { k: 'install', label: 'Installation' },
+          { k: 'roadmap', label: 'Roadmap' },
+        ],
+      },
+      {
+        group: 'API Reference',
+        items: [
+          { k: 'core-sdk', label: 'Core SDK' },
+          { k: 'cli', label: 'CLI Tools' },
+          { k: 'compose', label: 'Compose APIs' },
+          { k: 'hms', label: 'HMS Bindings' },
+        ],
+      },
+      {
+        group: 'Guides',
+        items: [
+          { k: 'auth', label: 'Authentication' },
+          { k: 'analytics', label: 'Analytics' },
+          { k: 'plugins', label: 'Plugins' },
+          { k: 'migrate', label: 'Migration' },
+        ],
+      },
+      {
+        group: 'Resources',
+        items: [
+          { k: 'examples', label: 'Examples' },
+          { k: 'changelog', label: 'Changelog' },
+          { k: 'community', label: 'Community' },
+        ],
+      },
+    ],
+    breadcrumb: ['Docs', 'Getting Started', 'Quickstart'],
+    pageTitle: 'Quickstart',
+    pageSub: 'Spin up a multiplatform Bifrost project in under 5 minutes.',
+    meta: [
+      { k: 'On this page' },
+    ],
+    tocTitle: 'On this page',
+    toc: [
+      { id: 'prereq', label: 'Prerequisites', active: true },
+      { id: 'install', label: 'Install the plugin' },
+      { id: 'create', label: 'Create a project' },
+      { id: 'targets', label: 'Configure targets' },
+      { id: 'run', label: 'Run on device' },
+      { id: 'capabilities', label: 'Platform capabilities' },
+    ],
+    sectionPrereq: {
+      h: 'Prerequisites',
+      body: 'Before you begin, make sure your environment meets the minimum requirements. Bifrost builds on top of Kotlin Multiplatform and requires a recent Android Studio release.',
+      list: [
+        ['Android Studio', 'Koala (2024.1) or later'],
+        ['JDK', '17+'],
+        ['Kotlin', '2.0.20+'],
+        ['HarmonyOS SDK', 'API 12 or later'],
+      ],
+    },
+    sectionInstall: {
+      h: 'Install the plugin',
+      body: 'The fastest path is the Android Studio plugin marketplace. Open Settings → Plugins and search for "Bifrost". Alternatively, install from a ZIP:',
+      code: `$ bifrost-cli install --channel stable\n  → downloading bifrost-as-plugin-1.4.0.zip\n  → installed to ~/Library/Application\\ Support/AndroidStudio2024.1/plugins`,
+    },
+    sectionCreate: {
+      h: 'Create a project',
+      body: 'Scaffold a new multiplatform project with the Bifrost template. The generator wires up Android, iOS, HarmonyOS, Desktop, and Web targets with shared commonMain sources.',
+      code: `$ bifrost new my-app --template full-stack\n  → created my-app/\n  → commonMain, androidMain, iosMain, harmonyMain, desktopMain, webMain\n  → gradle sync: OK`,
+      tip: 'Use `--template minimal` for a barebones project with just commonMain + androidMain.',
+    },
+    sectionTargets: {
+      h: 'Configure targets',
+      body: 'In your module\u2019s build.gradle.kts, enable the HarmonyOS target and register the shared source set. Bifrost\u2019s Gradle plugin takes care of signing, bundling, and XComponent wiring.',
+      code: `// build.gradle.kts\nplugins {\n  kotlin("multiplatform")\n  id("com.bifrost.harmonyos") version "1.4.0"\n}\n\nkotlin {\n  androidTarget()\n  iosArm64()\n  harmonyOs {\n    compilations.all {\n      kotlinOptions.freeCompilerArgs += listOf("-Xbinary=gc=cms")\n    }\n  }\n}`,
+    },
+    sectionRun: {
+      h: 'Run on device',
+      body: 'Connect a HarmonyOS device via USB (Developer Mode enabled). Bifrost auto-detects the device and attaches an LLDB session for debugging.',
+      code: `$ bifrost run --target harmony --device 1234ABCD\n  → signing\n  → pushing to /data/app/\n  → launching com.example.myapp\n  → LLDB attached (pid 48291)`,
+    },
+    sectionCapabilities: {
+      h: 'Platform capabilities',
+      body: 'Bifrost exposes a set of cross-platform primitives. Each primitive has consistent semantics across all five targets, with platform-specific performance guarantees.',
+      tableHead: ['Feature', 'Latency', 'Protocol'],
+      tableRows: [
+        ['Real-time Telemetry', '< 80ms', 'WebSocket + MsgPack'],
+        ['Auth Bridge', '< 120ms', 'OAuth 2.1 + PKCE'],
+        ['State Sync', '< 40ms', 'CRDT + delta encoding'],
+        ['Push Notifications', '< 200ms', 'HMS Push / APNs / FCM'],
+        ['File I/O', 'Native', 'POSIX-like abstraction'],
+      ],
+    },
+    rightSidebar: {
+      title: 'Features',
+      cards: [
+        { h: 'Atmospheric UI', p: 'Seamless surface transitions across targets — blur, elevation, motion curves unified.' },
+        { h: 'High Precision', p: 'Nanosecond-accurate timers. Deterministic scheduling on the HarmonyOS target.' },
+      ],
+    },
+    prevNext: {
+      prev: { label: 'Previous', title: 'Introduction' },
+      next: { label: 'Next', title: 'Installation' },
+    },
+    footerSlim: '© 2026 BifrostEco · Docs',
+  },
+  zh: {
+    searchPlaceholder: '搜索文档…',
+    kbd: '⌘K',
+    sidebar: [
+      {
+        group: '快速开始',
+        items: [
+          { k: 'intro', label: '介绍' },
+          { k: 'quickstart', label: '快速上手', active: true },
+          { k: 'install', label: '安装' },
+          { k: 'roadmap', label: '路线图' },
+        ],
+      },
+      {
+        group: 'API 参考',
+        items: [
+          { k: 'core-sdk', label: 'Core SDK' },
+          { k: 'cli', label: 'CLI 工具' },
+          { k: 'compose', label: 'Compose API' },
+          { k: 'hms', label: 'HMS 绑定' },
+        ],
+      },
+      {
+        group: '指南',
+        items: [
+          { k: 'auth', label: '身份验证' },
+          { k: 'analytics', label: '分析' },
+          { k: 'plugins', label: '插件' },
+          { k: 'migrate', label: '代码迁移' },
+        ],
+      },
+      {
+        group: '资源',
+        items: [
+          { k: 'examples', label: '示例' },
+          { k: 'changelog', label: '更新日志' },
+          { k: 'community', label: '社区' },
+        ],
+      },
+    ],
+    breadcrumb: ['文档', '快速开始', '快速上手'],
+    pageTitle: '快速上手',
+    pageSub: '5 分钟以内搭建一个 Bifrost 跨平台工程。',
+    meta: [{ k: '页内导航' }],
+    tocTitle: '页内导航',
+    toc: [
+      { id: 'prereq', label: '前置条件', active: true },
+      { id: 'install', label: '安装插件' },
+      { id: 'create', label: '创建工程' },
+      { id: 'targets', label: '配置 target' },
+      { id: 'run', label: '真机运行' },
+      { id: 'capabilities', label: '平台能力' },
+    ],
+    sectionPrereq: {
+      h: '前置条件',
+      body: '开始前请确认你的开发环境满足最低要求。Bifrost 基于 Kotlin Multiplatform，要求一个较新的 Android Studio 版本。',
+      list: [
+        ['Android Studio', 'Koala (2024.1) 或更高'],
+        ['JDK', '17+'],
+        ['Kotlin', '2.0.20+'],
+        ['HarmonyOS SDK', 'API 12 或更高'],
+      ],
+    },
+    sectionInstall: {
+      h: '安装插件',
+      body: '最便捷的方式是通过 Android Studio 插件市场。打开 Settings → Plugins 搜索 "Bifrost"。也可使用 CLI 安装：',
+      code: `$ bifrost-cli install --channel stable\n  → 正在下载 bifrost-as-plugin-1.4.0.zip\n  → 已安装到 ~/Library/Application\\ Support/AndroidStudio2024.1/plugins`,
+    },
+    sectionCreate: {
+      h: '创建工程',
+      body: '使用 Bifrost 模板生成一个新的跨平台工程。模板会自动配置 Android、iOS、HarmonyOS、桌面、Web 五端 target，并共享 commonMain。',
+      code: `$ bifrost new my-app --template full-stack\n  → 已创建 my-app/\n  → commonMain, androidMain, iosMain, harmonyMain, desktopMain, webMain\n  → gradle sync: OK`,
+      tip: '使用 `--template minimal` 生成仅含 commonMain + androidMain 的精简工程。',
+    },
+    sectionTargets: {
+      h: '配置 target',
+      body: '在模块的 build.gradle.kts 中启用 HarmonyOS target 并注册共享源集。Bifrost 的 Gradle 插件会处理签名、打包和 XComponent 接入。',
+      code: `// build.gradle.kts\nplugins {\n  kotlin("multiplatform")\n  id("com.bifrost.harmonyos") version "1.4.0"\n}\n\nkotlin {\n  androidTarget()\n  iosArm64()\n  harmonyOs {\n    compilations.all {\n      kotlinOptions.freeCompilerArgs += listOf("-Xbinary=gc=cms")\n    }\n  }\n}`,
+    },
+    sectionRun: {
+      h: '真机运行',
+      body: 'USB 连接鸿蒙设备（已开启开发者模式）。Bifrost 会自动识别设备并挂载 LLDB 调试会话。',
+      code: `$ bifrost run --target harmony --device 1234ABCD\n  → 签名\n  → 推送到 /data/app/\n  → 启动 com.example.myapp\n  → LLDB 已挂载 (pid 48291)`,
+    },
+    sectionCapabilities: {
+      h: '平台能力',
+      body: 'Bifrost 暴露一组跨平台原语。每个原语在五端上保持一致语义，且针对各平台有明确的性能保证。',
+      tableHead: ['能力', '延迟', '协议'],
+      tableRows: [
+        ['实时遥测', '< 80ms', 'WebSocket + MsgPack'],
+        ['身份桥接', '< 120ms', 'OAuth 2.1 + PKCE'],
+        ['状态同步', '< 40ms', 'CRDT + 增量编码'],
+        ['推送通知', '< 200ms', 'HMS Push / APNs / FCM'],
+        ['文件 I/O', '原生', 'POSIX 风格抽象'],
+      ],
+    },
+    rightSidebar: {
+      title: '特性',
+      cards: [
+        { h: '大气 UI', p: '跨端无缝表面过渡 —— 模糊、高度、动画曲线统一。' },
+        { h: '高精度', p: '纳秒级计时器。HarmonyOS target 提供确定性调度。' },
+      ],
+    },
+    prevNext: {
+      prev: { label: '上一页', title: '介绍' },
+      next: { label: '下一页', title: '安装' },
+    },
+    footerSlim: '© 2026 BifrostEco · Docs',
+  },
+};
+
+window.I18N_DOCS = I18N_DOCS;
+
+// ─── About / Careers ───────────────────────────────────────
+const I18N_ABOUT = {
+  en: {
+    hero: {
+      eyebrow: '// Bifrost Team',
+      title: 'Building the layer that was missing.',
+      sub: 'Bifrost is an engineering team building KMP infrastructure for HarmonyOS. We build the compiler pipeline, the API bridge, and the rendering engine. Parallel to upstream — filling the layer that was missing.',
+    },
+    mission: {
+      eyebrow: '// Mission',
+      title: 'Three disciplines. One stack.',
+      pillars: [
+        { n: '01', h: 'Compiler', p: 'LLVM-backed, incremental, cache-aware. Ship binaries that cross-compile cleanly from any host.' },
+        { n: '02', h: 'Bridge', p: 'Six thousand APIs, type-safe Kotlin, weak-symbol protected. No more trial-and-error with CAPI.' },
+        { n: '03', h: 'Renderer', p: 'Dual-pipeline rendering. Choose Skia for parity, or ArkUI RenderNode for tight native composition.' },
+      ],
+    },
+    team: {
+      eyebrow: '// Team',
+      title: 'Bifrost Team',
+      subLines: [
+        'Bifrost is an engineering team building KMP infrastructure for HarmonyOS.',
+        'We build the compiler pipeline, the API bridge, and the rendering engine.',
+        'Parallel to upstream, filling the layer that was missing.',
+      ],
+      sub: 'Bifrost is an engineering team building KMP infrastructure for HarmonyOS. We build the compiler pipeline, the API bridge, and the rendering engine. Parallel to upstream, filling the layer that was missing.',
+      members: [
+        { name: 'L. Chen', role: 'Compiler Lead', bio: 'Kotlin/Native contributor. Previously on the LLVM backend team at a major cloud vendor.' },
+        { name: 'M. Zhao', role: 'Platform Engineer', bio: 'OHOS + HMS SDK internals. Built the CAPI wrapping generator.' },
+        { name: 'J. Song', role: 'Rendering Engineer', bio: 'Ex-Skia contributor. Designs the dual-pipeline architecture.' },
+        { name: 'W. Li', role: 'Developer Advocate', bio: 'KMP evangelist. Writes docs, runs office hours, eats CAPI edge cases for breakfast.' },
+        { name: 'R. Tan', role: 'AI Platform', bio: 'Designs the Skills system. Focused on production-safe AI code generation.' },
+        { name: 'Y. Xu', role: 'Toolchain Engineer', bio: 'LLDB, ArkTS LSP, IDE plugin maintainer. 8 Android Studio versions, still counting.' },
+      ],
+    },
+    careers: {
+      eyebrow: '// Careers at Bifrost',
+      title: 'We\u2019re hiring builders.',
+      sub: 'Full-time roles, remote-friendly, generous equity. We work in public — your code ships.',
+      badgeAll: 'All',
+      filters: ['All', 'Engineering', 'Developer Relations'],
+      jobs: [
+        { team: 'Engineering', title: 'Compiler Engineer', location: 'Remote · Global', type: 'Full-time', desc: 'Own the LLVM-based compilation pipeline. Extend Kotlin/Native for OHOS targets and optimize build performance.' },
+        { team: 'Engineering', title: 'Platform SDK Engineer', location: 'Remote · Global', type: 'Full-time', desc: 'Build and maintain the CAPI bridge layer covering 6,000+ OHOS APIs. Solve C++ / Kotlin interop edge cases.' },
+        { team: 'Engineering', title: 'Rendering Engineer', location: 'Remote · Global', type: 'Full-time', desc: 'Develop the dual-rendering pipeline (Skia + ArkUI). Optimize frame performance and adapt component libraries.' },
+        { team: 'Engineering', title: 'Toolchain Engineer', location: 'Remote · Global', type: 'Full-time', desc: 'Build the AS plugin and debugger. LLDB integration, ArkTS LSP, log system unification.' },
+        { team: 'Engineering', title: 'AI Platform Engineer', location: 'Remote · Global', type: 'Full-time', desc: 'Build the AI assistant and Skills system. Design-to-code, legacy migration, production-safe code generation.' },
+        { team: 'Developer Relations', title: 'Developer Advocate', location: 'Remote · Global', type: 'Full-time', desc: 'Create tutorials, sample apps, and docs for KMP developers adopting HarmonyOS.' },
+      ],
+      openApp: {
+        h: 'Don\u2019t see your role?',
+        p: 'We\u2019re always interested in meeting strong engineers. Send us what you\u2019ve shipped — open source, internal tools, research, whatever you\u2019re proud of.',
+        cta: 'Open application',
+      },
+      cta: 'View role',
+    },
+    contact: {
+      eyebrow: '// Contact',
+      title: 'Get in touch.',
+      items: [
+        { k: 'Partnerships', v: 'official@bifrosteco.com' },
+        { k: 'Careers', v: 'hr@bifrosteco.com' },
+        { k: 'Parent company', v: 'Jiangsu Zhuoyi Information Technology Co., Ltd.' },
+      ],
+    },
+  },
+  zh: {
+    hero: {
+      eyebrow: '// Bifrost 团队',
+      title: '补齐缺失的那一层。',
+      sub: 'Bifrost 是一支构建 KMP 鸿蒙化基础设施的工程团队。我们做编译器、做桥接层、做渲染引擎。平行于上游社区，为鸿蒙生态补上缺失的那一层。',
+    },
+    mission: {
+      eyebrow: '// 使命',
+      title: '三条纵深，一套栈。',
+      pillars: [
+        { n: '01', h: '编译器', p: '基于 LLVM，增量构建，缓存感知。在任意主机上干净交叉编译。' },
+        { n: '02', h: '桥接层', p: '六千个 API，类型安全 Kotlin，弱符号保护。告别 CAPI 的 trial-and-error。' },
+        { n: '03', h: '渲染器', p: '双管道渲染。Skia 保证一致性，ArkUI RenderNode 贴近鸿蒙原生。' },
+      ],
+    },
+    team: {
+      eyebrow: '// 团队',
+      title: 'Bifrost Team',
+      subLines: [
+        'Bifrost 是一支构建 KMP 鸿蒙化基础设施的工程团队。',
+        '我们做编译器、做桥接层、做渲染引擎。',
+        '平行于上游社区，为鸿蒙生态补上缺失的那一层。',
+      ],
+      sub: 'Bifrost 是一支构建 KMP 鸿蒙化基础设施的工程团队。我们做编译器、做桥接层、做渲染引擎。平行于上游社区，为鸿蒙生态补上缺失的那一层。',
+      members: [
+        { name: '陈 L.', role: '编译器负责人', bio: 'Kotlin/Native 贡献者。曾在某大型云厂商 LLVM 后端团队。' },
+        { name: '赵 M.', role: '平台工程师', bio: '深入 OHOS + HMS SDK 内部。构建了 CAPI 封装生成器。' },
+        { name: '宋 J.', role: '渲染引擎工程师', bio: '前 Skia 贡献者。主导双管道架构设计。' },
+        { name: '李 W.', role: '开发者布道师', bio: 'KMP 布道者。写文档，主持 Office Hours，把 CAPI 边界 bug 当早餐。' },
+        { name: '谭 R.', role: 'AI 平台', bio: '设计 Skills 系统。专注生产可用的 AI 代码生成。' },
+        { name: '徐 Y.', role: '工具链工程师', bio: 'LLDB、ArkTS LSP、IDE 插件维护者。8 个 Android Studio 版本，还在增加。' },
+      ],
+    },
+    careers: {
+      eyebrow: '// Bifrost 招聘',
+      title: '我们在招 Builder。',
+      sub: '全职岗位，远程友好，丰厚股权。公开构建 —— 你的代码会发布出去。',
+      badgeAll: '全部',
+      filters: ['全部', '工程', '开发者关系'],
+      jobs: [
+        { team: '工程', title: '编译器工程师', location: '远程 · 全球', type: '全职', desc: '负责 LLVM 编译流水线的鸿蒙适配与性能优化。' },
+        { team: '工程', title: '平台 SDK 工程师', location: '远程 · 全球', type: '全职', desc: '构建和维护 CAPI 桥接层，覆盖 6,000+ OHOS API，解决 C++/Kotlin interop 边界问题。' },
+        { team: '工程', title: '渲染引擎工程师', location: '远程 · 全球', type: '全职', desc: '开发双渲染管道（Skia + ArkUI）。优化帧性能，适配组件库。' },
+        { team: '工程', title: '工具链工程师', location: '远程 · 全球', type: '全职', desc: '构建 AS 插件与调试器。LLDB 集成、ArkTS LSP、日志体系。' },
+        { team: '工程', title: 'AI 平台工程师', location: '远程 · 全球', type: '全职', desc: '构建 AI 工程助手与 Skills 系统，设计图转码、代码迁移、生产可用生成。' },
+        { team: '开发者关系', title: '开发者布道师', location: '远程 · 全球', type: '全职', desc: '为采用鸿蒙的 KMP 开发者创作教程、示例与文档。' },
+      ],
+      openApp: {
+        h: '没有合适的岗位？',
+        p: '我们对强工程师始终感兴趣。把你的作品发给我们 —— 开源项目、内部工具、研究成果，任何你引以为豪的东西。',
+        cta: '公开申请',
+      },
+      cta: '查看职位',
+    },
+    contact: {
+      eyebrow: '// 联系',
+      title: '取得联系。',
+      items: [
+        { k: '商务合作', v: 'official@bifrosteco.com' },
+        { k: '人才招聘', v: 'hr@bifrosteco.com' },
+        { k: '母公司', v: '江苏卓易信息科技股份有限公司' },
+      ],
+    },
+  },
+};
+
+window.I18N_ABOUT = I18N_ABOUT;
+
+
+// Tweaks panel
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "featureLayout": "grid",
+  "accent": "bifrost"
+}/*EDITMODE-END*/;
+
+const tweakStyles = {
+  panel: {
+    position: 'fixed',
+    bottom: 20,
+    right: 20,
+    zIndex: 100,
+    width: 280,
+    background: '#fff',
+    border: '1px solid var(--border)',
+    borderRadius: 12,
+    boxShadow: '0 20px 60px rgba(0,0,0,0.15), 0 4px 12px rgba(0,0,0,0.06)',
+    padding: 16,
+    fontFamily: 'Inter, sans-serif',
+  },
+  head: {
+    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+    marginBottom: 14,
+  },
+  title: {
+    fontSize: 12, fontFamily: 'JetBrains Mono, monospace',
+    fontWeight: 600, color: 'var(--text)', letterSpacing: '0.04em',
+    textTransform: 'uppercase',
+    display: 'flex', alignItems: 'center', gap: 8,
+  },
+  dot: {
+    width: 8, height: 8, borderRadius: '50%',
+    background: 'var(--brand-grad)',
+  },
+  section: { marginBottom: 14 },
+  label: {
+    fontSize: 11, color: 'var(--text-3)',
+    fontFamily: 'JetBrains Mono, monospace',
+    marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.04em',
+  },
+  optRow: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 },
+  opt: (on) => ({
+    padding: '8px 10px',
+    fontSize: 12,
+    fontWeight: 500,
+    background: on ? 'var(--text)' : '#fff',
+    color: on ? '#fff' : 'var(--text-2)',
+    border: '1px solid ' + (on ? 'var(--text)' : 'var(--border)'),
+    borderRadius: 6,
+    cursor: 'pointer',
+    textAlign: 'center',
+  }),
+};
+
+function Tweaks({ state, setState, visible }) {
+  if (!visible) return null;
+
+  const set = (k, v) => {
+    const next = { ...state, [k]: v };
+    setState(next);
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { [k]: v } }, '*');
+  };
+
+  const layouts = [
+    { k: 'grid', l: 'Grid' },
+    { k: 'tabs', l: 'Tabs' },
+    { k: 'expand', l: 'Expand' },
+    { k: 'scroll', l: 'Scroll' },
+  ];
+
+  return (
+    <div style={tweakStyles.panel}>
+      <div style={tweakStyles.head}>
+        <div style={tweakStyles.title}>
+          <div style={tweakStyles.dot}/>
+          Tweaks
+        </div>
+      </div>
+      <div style={tweakStyles.section}>
+        <div style={tweakStyles.label}>Why-Bifrost layout</div>
+        <div style={tweakStyles.optRow}>
+          {layouts.map((l) => (
+            <button key={l.k} style={tweakStyles.opt(state.featureLayout === l.k)}
+              onClick={() => set('featureLayout', l.k)}>
+              {l.l}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div style={{
+        fontSize: 10, color: 'var(--text-3)',
+        fontFamily: 'JetBrains Mono, monospace',
+        paddingTop: 10, borderTop: '1px solid var(--border)',
+      }}>
+        Toggle <b>Tweaks</b> in toolbar to hide.
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { Tweaks, TWEAK_DEFAULTS });
+
+
+// Nav bar + Footer
+
+const navStyles = {
+  bar: {
+    position: 'sticky',
+    top: 0,
+    zIndex: 50,
+    background: 'rgba(255,255,255,0.82)',
+    backdropFilter: 'saturate(180%) blur(12px)',
+    WebkitBackdropFilter: 'saturate(180%) blur(12px)',
+    borderBottom: '1px solid var(--border)',
+  },
+  barDark: {
+    background: 'rgba(10,11,15,0.72)',
+    borderBottom: '1px solid var(--border-dark)',
+  },
+  inner: {
+    maxWidth: 1280,
+    margin: '0 auto',
+    padding: '0 32px',
+    height: 64,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 32,
+  },
+  logo: { display: 'flex', alignItems: 'center', gap: 0, textDecoration: 'none' },
+  logoImg: { height: 26, display: 'block' },
+  links: { display: 'flex', alignItems: 'center', gap: 4, flex: 1, marginLeft: 16 },
+  link: {
+    position: 'relative',
+    padding: '8px 12px',
+    fontSize: 14,
+    fontWeight: 500,
+    color: 'var(--text-2)',
+    textDecoration: 'none',
+    cursor: 'pointer',
+    borderRadius: 6,
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 4,
+    transition: 'color .15s',
+  },
+  dropdown: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    minWidth: 220,
+    marginTop: 0,
+    paddingTop: 8,
+    background: 'transparent',
+    border: 'none',
+    borderRadius: 12,
+    boxShadow: 'none',
+  },
+  dropPanel: {
+    background: '#fff',
+    border: '1px solid var(--border)',
+    borderRadius: 12,
+    padding: 6,
+    boxShadow: '0 12px 36px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.04)',
+  },
+  dropItem: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 10,
+    padding: '9px 12px',
+    fontSize: 13,
+    color: 'var(--text-2)',
+    textDecoration: 'none',
+    borderRadius: 8,
+    fontWeight: 500,
+    cursor: 'pointer',
+    position: 'relative',
+  },
+  right: { display: 'flex', alignItems: 'center', gap: 6 },
+  langBtn: {
+    padding: '6px 10px',
+    fontSize: 12,
+    fontWeight: 600,
+    fontFamily: 'JetBrains Mono, monospace',
+    background: 'transparent',
+    border: '1px solid var(--border)',
+    borderRadius: 6,
+    color: 'var(--text-2)',
+    cursor: 'pointer',
+    letterSpacing: '0.04em',
+  },
+  cta: {
+    padding: '8px 16px',
+    fontSize: 13,
+    fontWeight: 600,
+    background: 'var(--text)',
+    color: '#fff',
+    border: '1px solid var(--text)',
+    borderRadius: 8,
+    cursor: 'pointer',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 6,
+    textDecoration: 'none',
+  },
+};
+
+// Map a dropdown/footer label to a href (EN + ZH aware)
+function resolveNavHref(label) {
+  const s = String(label).toLowerCase();
+  if (s.includes('multiplatform') || s.includes('跨平台')) return '#products';
+  if (s.includes('tools') || s.includes('工具')) return '#products';
+  if (s.includes('quickstart') || s.includes('快速')) return '#docs';
+  if (s.includes('guide') || s.includes('指南') || s.includes('教程')) return '#docs';
+  if (s.includes('gitcode')) return 'https://gitcode.com/bifrosteco';
+  if (s.includes('github')) return 'https://github.com/bifrosteco';
+  if (s.includes('api')) return '#docs';
+  if (s.includes('team') || s.includes('团队')) return '#about';
+  if (s.includes('career') || s.includes('招聘') || s.includes('加入')) return '#about';
+  if (s.includes('contact') || s.includes('联系')) return '#about';
+  if (s.includes('about') || s.includes('关于')) return '#about';
+  if (s.includes('product') || s.includes('产品')) return '#products';
+  if (s.includes('docs') || s.includes('文档') || s.includes("what's new") || s.includes('新')) return '#docs';
+  if (s.includes('community') || s.includes('社区')) return 'https://www.openharmony.cn/community/sig';
+  return '#';
+}
+
+function NavLink({ label, items, dark, topHref, active }) {
+  const [open, setOpen] = React.useState(false);
+  const [hoverIdx, setHoverIdx] = React.useState(-1);
+  const closeTimer = React.useRef(null);
+  const openNow = () => {
+    if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
+    setOpen(true);
+  };
+  const closeSoon = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => { setOpen(false); setHoverIdx(-1); }, 140);
+  };
+  React.useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
+  const color = dark ? 'var(--text-dark-2)' : 'var(--text-2)';
+  const hoverColor = dark ? '#fff' : 'var(--text)';
+  const mutedColor = dark ? 'var(--text-dark-2)' : 'var(--text-2)';
+  const isHot = open || active;
+  // Map dropdown labels → hrefs (EN + ZH aware via substring matching)
+  const resolveHref = (label) => {
+    const h = resolveNavHref(label);
+    return h === '#' ? topHref : h;
+  };
+  return (
+    <div
+      style={{ position: 'relative' }}
+      onMouseEnter={openNow}
+      onMouseLeave={closeSoon}
+    >
+      <a
+        href={topHref}
+        style={{ ...navStyles.link, color: isHot ? hoverColor : color }}
+      >
+        {label}
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"
+          style={{
+            opacity: 0.6,
+            transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
+            transition: 'transform .22s cubic-bezier(.4,0,.2,1)',
+          }}>
+          <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+        <span style={{
+          position: 'absolute', left: 12, right: 12, bottom: 4,
+          height: 2, borderRadius: 2,
+          background: active ? 'var(--brand-grad-flat)' : (isHot ? (dark ? 'rgba(255,255,255,0.35)' : 'rgba(10,11,15,0.25)') : 'transparent'),
+          transform: isHot || active ? 'scaleX(1)' : 'scaleX(0.2)',
+          transformOrigin: 'center',
+          transition: 'background .2s, transform .22s cubic-bezier(.4,0,.2,1)',
+          pointerEvents: 'none',
+        }}/>
+      </a>
+      <div
+        style={{
+          ...navStyles.dropdown,
+          opacity: open ? 1 : 0,
+          transform: open ? 'translateY(0) scale(1)' : 'translateY(-6px) scale(0.98)',
+          transition: 'opacity .18s, transform .22s cubic-bezier(.4,0,.2,1)',
+          pointerEvents: open ? 'auto' : 'none',
+          transformOrigin: 'top left',
+        }}
+      >
+        <div style={{
+          ...navStyles.dropPanel,
+          ...(dark ? {
+            background: '#14161c',
+            border: '1px solid var(--border-dark-2)',
+            boxShadow: '0 12px 40px rgba(0,0,0,0.5)',
+          } : {}),
+        }}>
+        {items.map((it, i) => {
+          const hovered = hoverIdx === i;
+          const href = resolveHref(it);
+          const isExternal = href.startsWith('http');
+          return (
+            <a key={i}
+              href={href}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener' : undefined}
+              onMouseEnter={() => setHoverIdx(i)}
+              onMouseLeave={() => setHoverIdx(-1)}
+              style={{
+                ...navStyles.dropItem,
+                color: hovered ? (dark ? '#fff' : 'var(--text)') : (dark ? '#a8abb4' : mutedColor),
+                background: hovered ? (dark ? 'rgba(255,255,255,0.06)' : 'var(--bg-subtle)') : 'transparent',
+                paddingLeft: hovered ? 16 : 12,
+                transition: 'background .15s, padding-left .18s, color .15s',
+                fontWeight: hovered ? 600 : 500,
+              }}>
+              <span style={{
+                width: 6, height: 6, borderRadius: '50%',
+                background: hovered ? 'var(--brand-grad-flat)' : (dark ? '#2a2d36' : '#d6d8de'),
+                transition: 'background .2s, transform .2s',
+                transform: hovered ? 'scale(1.2)' : 'scale(1)',
+                flexShrink: 0,
+              }}/>
+              <span style={{ flex: 1 }}>{it}</span>
+              {hovered && (
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ opacity: 0.7 }}>
+                  <path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              )}
+            </a>
+          );
+        })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function NavBar({ dark, lang, setLang, active }) {
+  const t = I18N[lang].nav;
+  const [scrolled, setScrolled] = React.useState(false);
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const barStyle = {
+    ...navStyles.bar,
+    ...(dark ? navStyles.barDark : {}),
+    boxShadow: scrolled ? (dark ? '0 1px 0 rgba(255,255,255,0.04), 0 10px 30px -20px rgba(0,0,0,0.6)' : '0 1px 0 rgba(10,11,15,0.04), 0 10px 30px -20px rgba(10,11,15,0.15)') : 'none',
+    transition: 'box-shadow .2s, background .2s',
+  };
+  return (
+    <nav style={barStyle}>
+      <div style={navStyles.inner}>
+        <a style={navStyles.logo} href="#home">
+          {dark ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <BifrostMark />
+              <span style={{ fontSize: 18, fontWeight: 700, letterSpacing: '-0.01em', color: '#fff' }}>
+                Bifrost<span style={{ fontWeight: 400, opacity: 0.7 }}>Eco</span>
+              </span>
+            </div>
+          ) : (
+            <img src={(window.__resources && window.__resources.logoLight) || "assets/bifrost-logo.png"} alt="BifrostEco" style={navStyles.logoImg} />
+          )}
+        </a>
+        <div style={navStyles.links}>
+          <NavLink label={t.products} items={t.productsSub} dark={dark} topHref="#products" active={active === 'products'} />
+          <NavLink label={t.docs} items={t.docsSub} dark={dark} topHref="#docs" active={active === 'docs'} />
+          <NavLink label={t.about} items={t.aboutSub} dark={dark} topHref="#about" active={active === 'about'} />
+        </div>
+        <div style={navStyles.right}>
+          <button
+            style={{
+              ...navStyles.langBtn,
+              ...(dark ? {
+                border: '1px solid var(--border-dark-2)',
+                color: 'var(--text-dark-2)',
+              } : {}),
+            }}
+            onClick={() => setLang(lang === 'en' ? 'zh' : 'en')}
+          >
+            {'EN / 中'}
+          </button>
+          <a href="#products" style={{
+            ...navStyles.cta,
+            ...(dark ? { background: '#fff', color: '#000', border: '1px solid #fff' } : {}),
+            transition: 'transform .15s, box-shadow .2s, background .2s',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = 'translateY(-1px)';
+            e.currentTarget.style.boxShadow = dark
+              ? '0 6px 20px rgba(255,255,255,0.2)'
+              : '0 6px 20px rgba(10,11,15,0.25)';
+            const arrow = e.currentTarget.querySelector('svg');
+            if (arrow) arrow.style.transform = 'translateX(2px)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = 'none';
+            const arrow = e.currentTarget.querySelector('svg');
+            if (arrow) arrow.style.transform = 'translateX(0)';
+          }}
+          >
+            {t.cta}
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ transition: 'transform .18s' }}>
+              <path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+// Brand mark — uses the actual logo icon PNG
+function BifrostMark({ size = 24 }) {
+  return (
+    <img
+      src={(window.__resources && window.__resources.mark) || "assets/bifrost-mark.png"}
+      alt=""
+      width={size}
+      height={size}
+      style={{ display: 'block', objectFit: 'contain' }}
+    />
+  );
+}
+
+// ─── Footer ─────────────────────────────────────────────────
+const footerStyles = {
+  wrap: {
+    background: '#0a0b0f',
+    color: 'var(--text-dark-2)',
+    padding: '80px 32px 40px',
+    borderTop: '1px solid transparent',
+  },
+  inner: { maxWidth: 1280, margin: '0 auto' },
+  top: {
+    display: 'grid',
+    gridTemplateColumns: '1.4fr repeat(3, 1fr)',
+    gap: 48,
+    paddingBottom: 64,
+    borderBottom: '1px solid var(--border-dark)',
+  },
+  brand: { display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 320 },
+  brandRow: { display: 'flex', alignItems: 'center', gap: 10 },
+  brandName: { fontSize: 18, fontWeight: 700, color: '#fff' },
+  tagline: { fontSize: 13, color: 'var(--text-dark-3)', lineHeight: 1.6 },
+  colH: {
+    fontSize: 11,
+    fontWeight: 600,
+    textTransform: 'uppercase',
+    letterSpacing: '0.08em',
+    color: 'var(--text-dark-2)',
+    marginBottom: 16,
+    fontFamily: 'JetBrains Mono, monospace',
+  },
+  colLink: {
+    display: 'block',
+    padding: '6px 0',
+    fontSize: 13,
+    color: 'var(--text-dark-3)',
+    textDecoration: 'none',
+    transition: 'color .15s',
+  },
+  bot: {
+    paddingTop: 32,
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 16,
+  },
+  small: { fontSize: 12, color: 'var(--text-dark-3)', fontFamily: 'JetBrains Mono, monospace' },
+};
+
+function Footer({ lang }) {
+  const t = I18N[lang].footer;
+  const cta = lang === 'zh'
+    ? { kicker: '// 开始使用', title: '准备构建真正的跨平台？', sub: '克隆仓库，5 分钟启动你的第一个 KMP 工程。', primary: '加入社区', secondary: '阅读文档' }
+    : { kicker: '// Get started', title: 'Ready to go truly multiplatform?', sub: 'Clone the repo and spin up your first KMP project in 5 minutes.', primary: 'Join the community', secondary: 'Read the docs' };
+  return (
+    <footer style={footerStyles.wrap}>
+      <div style={footerStyles.inner}>
+        <div style={{
+          padding: '64px 0 72px',
+          borderBottom: '1px solid var(--border-dark)',
+          display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 48, alignItems: 'center',
+        }}>
+          <div>
+            <div style={{ fontSize: 12, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-dark-3)', marginBottom: 14, letterSpacing: '0.04em' }}>{cta.kicker}</div>
+            <h3 style={{
+              fontSize: 'clamp(32px, 3.6vw, 48px)', fontWeight: 700,
+              letterSpacing: '-0.025em', lineHeight: 1.08, color: '#fff',
+              marginBottom: 14, maxWidth: 560,
+            }}>{cta.title}</h3>
+            <p style={{ fontSize: 16, color: 'var(--text-dark-2)', maxWidth: 520, lineHeight: 1.55 }}>{cta.sub}</p>
+          </div>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+            <a href="https://www.openharmony.cn/community/sig" target="_blank" rel="noopener" style={{
+              padding: '14px 22px', fontSize: 14, fontWeight: 600,
+              background: '#fff', color: '#000', borderRadius: 10,
+              textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
+              transition: 'transform .15s, box-shadow .2s',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'translateY(-1px)';
+              e.currentTarget.style.boxShadow = '0 10px 28px rgba(255,255,255,0.2)';
+              const s = e.currentTarget.querySelector('svg'); if (s) s.style.transform = 'translateX(3px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'translateY(0)';
+              e.currentTarget.style.boxShadow = 'none';
+              const s = e.currentTarget.querySelector('svg'); if (s) s.style.transform = 'translateX(0)';
+            }}>
+              {cta.primary}
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ transition: 'transform .18s' }}>
+                <path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </a>
+            <a href="#docs" style={{
+              padding: '14px 22px', fontSize: 14, fontWeight: 600,
+              background: 'transparent', color: '#fff',
+              border: '1px solid var(--border-dark-2)', borderRadius: 10,
+              textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
+              transition: 'background .2s, border-color .2s',
+            }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; e.currentTarget.style.borderColor = '#fff'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'var(--border-dark-2)'; }}>
+              {cta.secondary}
+            </a>
+          </div>
+        </div>
+        <div style={{ ...footerStyles.top, paddingTop: 56 }}>
+          <div style={footerStyles.brand}>
+            <div style={footerStyles.brandRow}>
+              <img
+                src={(window.__resources && window.__resources.logoFull) || "assets/bifrost-logo-full.png?v=2"}
+                alt="BifrostEco"
+                style={{ height: 28, display: 'block', filter: 'invert(1) hue-rotate(180deg) brightness(1.1)' }}
+              />
+            </div>
+            <div style={footerStyles.tagline}>{t.tagline}</div>
+            <div style={{ ...footerStyles.small, marginTop: 8 }}>{t.contact}</div>
+          </div>
+          {t.cols.map((c, i) => (
+            <div key={i}>
+              <div style={footerStyles.colH}>{c.h}</div>
+              {c.items.map((it, j) => {
+                const href = resolveNavHref(it);
+                const isExternal = href.startsWith('http');
+                return (
+                  <a key={j} href={href === '#' ? undefined : href}
+                     target={isExternal ? '_blank' : undefined}
+                     rel={isExternal ? 'noopener' : undefined}
+                     style={footerStyles.colLink}
+                     onMouseEnter={(e) => e.currentTarget.style.color = '#fff'}
+                     onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-dark-3)'}
+                  >{it}</a>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+        <div style={footerStyles.bot}>
+          <div style={footerStyles.small}>{t.copy}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{
+              width: 6, height: 6, borderRadius: '50%',
+              background: '#22c55e', boxShadow: '0 0 8px #22c55e',
+            }}/>
+            <span style={footerStyles.small}>All systems operational</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+Object.assign(window, { NavBar, Footer, BifrostMark });
+
+
+// Hero section — dark, with animated Kotlin commonMain → 5 platforms code
+
+const heroStyles = {
+  wrap: {
+    position: 'relative',
+    background: 'var(--bg-dark)',
+    color: '#fff',
+    overflow: 'hidden',
+    borderBottom: '1px solid var(--border-dark)',
+  },
+  grid: {
+    position: 'absolute', inset: 0,
+    backgroundImage: `linear-gradient(var(--border-dark) 1px, transparent 1px), linear-gradient(90deg, var(--border-dark) 1px, transparent 1px)`,
+    backgroundSize: '56px 56px',
+    backgroundPosition: '-1px -1px',
+    maskImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%)',
+    WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%)',
+    opacity: 0.5,
+    pointerEvents: 'none',
+  },
+  aurora: {
+    position: 'absolute',
+    top: '-20%', left: '50%',
+    transform: 'translateX(-50%)',
+    width: '900px', height: '600px',
+    background: 'radial-gradient(ellipse at center, rgba(162,87,255,0.22), rgba(255,78,184,0.12) 30%, rgba(61,214,245,0.12) 60%, transparent 75%)',
+    filter: 'blur(30px)',
+    pointerEvents: 'none',
+  },
+  inner: {
+    position: 'relative',
+    maxWidth: 1280,
+    margin: '0 auto',
+    padding: '96px 32px 120px',
+    display: 'grid',
+    gridTemplateColumns: '1.05fr 1fr',
+    gap: 64,
+    alignItems: 'center',
+  },
+  eyebrow: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 10,
+    padding: '6px 12px 6px 8px',
+    fontSize: 12,
+    fontWeight: 500,
+    fontFamily: 'JetBrains Mono, monospace',
+    color: '#d4d6dc',
+    background: 'rgba(255,255,255,0.04)',
+    border: '1px solid var(--border-dark-2)',
+    borderRadius: 999,
+    marginBottom: 28,
+  },
+  eyebrowDot: {
+    width: 14, height: 14, borderRadius: '50%',
+    background: 'var(--brand-grad)',
+  },
+  h1: {
+    fontSize: 'clamp(48px, 6.2vw, 84px)',
+    fontWeight: 700,
+    lineHeight: 1.02,
+    letterSpacing: '-0.035em',
+    marginBottom: 24,
+  },
+  h1line2: {
+    background: 'var(--brand-grad)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    backgroundClip: 'text',
+  },
+  sub: {
+    fontSize: 18,
+    lineHeight: 1.55,
+    color: 'var(--text-dark-2)',
+    maxWidth: 580,
+    marginBottom: 40,
+  },
+  ctas: { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' },
+  ctaPrimary: {
+    padding: '12px 20px',
+    fontSize: 14,
+    fontWeight: 600,
+    background: '#fff',
+    color: '#000',
+    border: 'none',
+    borderRadius: 10,
+    cursor: 'pointer',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 8,
+  },
+  ctaSecondary: {
+    padding: '12px 20px',
+    fontSize: 14,
+    fontWeight: 500,
+    background: 'transparent',
+    color: '#fff',
+    border: '1px solid var(--border-dark-2)',
+    borderRadius: 10,
+    cursor: 'pointer',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 8,
+  },
+  metaStrip: {
+    marginTop: 48,
+    paddingTop: 24,
+    borderTop: '1px solid var(--border-dark)',
+    display: 'flex',
+    gap: 32,
+    flexWrap: 'wrap',
+  },
+  metaItem: { display: 'flex', flexDirection: 'column', gap: 2 },
+  metaV: { fontSize: 14, fontWeight: 600, color: '#fff', fontFamily: 'JetBrains Mono, monospace' },
+  metaL: { fontSize: 11, color: 'var(--text-dark-3)', fontFamily: 'JetBrains Mono, monospace', textTransform: 'uppercase', letterSpacing: '0.06em' },
+};
+
+// ─── Terminal/code pane ─────────────────────────────────────
+const termStyles = {
+  wrap: {
+    background: '#0d0f15',
+    border: '1px solid var(--border-dark-2)',
+    borderRadius: 14,
+    overflow: 'hidden',
+    boxShadow: '0 20px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.02), inset 0 1px 0 rgba(255,255,255,0.04)',
+    fontFamily: 'JetBrains Mono, monospace',
+    fontSize: 13,
+    lineHeight: 1.6,
+  },
+  titlebar: {
+    display: 'flex',
+    alignItems: 'center',
+    padding: '10px 14px',
+    borderBottom: '1px solid var(--border-dark)',
+    gap: 8,
+    background: 'rgba(255,255,255,0.02)',
+  },
+  dots: { display: 'flex', gap: 6 },
+  dot: (c) => ({ width: 11, height: 11, borderRadius: '50%', background: c }),
+  title: {
+    flex: 1, textAlign: 'center', fontSize: 11,
+    color: 'var(--text-dark-3)', fontWeight: 500,
+  },
+  body: { padding: '16px 4px 20px 0', background: '#0d0f15' },
+  line: { display: 'flex', padding: '0 20px', whiteSpace: 'pre' },
+  gut: { width: 28, color: '#3a3d48', userSelect: 'none', textAlign: 'right', paddingRight: 12, fontSize: 11 },
+  pad: { padding: '0 14px' },
+  // platforms pane
+  platforms: {
+    borderTop: '1px solid var(--border-dark)',
+    padding: '14px 18px',
+    background: 'rgba(255,255,255,0.015)',
+    display: 'flex',
+    alignItems: 'center',
+    gap: 14,
+    fontSize: 11,
+    color: 'var(--text-dark-3)',
+  },
+  pRow: {
+    flex: 1,
+    display: 'grid',
+    gridTemplateColumns: 'repeat(5, 1fr)',
+    gap: 8,
+  },
+  pBadge: (on) => ({
+    display: 'flex',
+    alignItems: 'center',
+    gap: 8,
+    padding: '8px 10px',
+    borderRadius: 8,
+    border: on ? '1px solid rgba(162,87,255,0.5)' : '1px solid var(--border-dark-2)',
+    background: on ? 'rgba(162,87,255,0.12)' : 'rgba(255,255,255,0.02)',
+    color: on ? '#fff' : 'var(--text-dark-3)',
+    transition: 'all .4s',
+    fontSize: 11,
+    fontWeight: 500,
+  }),
+  pCheck: (on) => ({
+    width: 12, height: 12, borderRadius: '50%',
+    background: on ? 'var(--brand-grad)' : 'transparent',
+    border: on ? 'none' : '1px solid var(--border-dark-2)',
+    flexShrink: 0,
+  }),
+};
+
+const tok = {
+  kw: '#c792ea',       // purple
+  str: '#c3e88d',      // green
+  fn: '#82aaff',       // blue
+  com: '#546e7a',      // slate grey
+  type: '#ffcb6b',     // yellow
+  punc: '#89ddff',     // cyan
+  plain: '#d4d6dc',
+  dim: '#676a73',
+};
+
+// Code lines (static rendering with tokens)
+function CodeHero() {
+  const [tick, setTick] = React.useState(0);
+  React.useEffect(() => {
+    const id = setInterval(() => setTick((t) => t + 1), 700);
+    return () => clearInterval(id);
+  }, []);
+
+  // Platforms cycle through "compiling" states
+  const platforms = [
+    { name: 'Android', sub: 'Kotlin/JVM' },
+    { name: 'iOS', sub: 'K/Native' },
+    { name: 'HarmonyOS', sub: 'ohos_arm64' },
+    { name: 'Desktop', sub: 'Native' },
+    { name: 'Web', sub: 'Kotlin/JS' },
+  ];
+  const active = tick % (platforms.length + 2);
+
+  const lines = [
+    [{ c: tok.com, t: '// commonMain/kotlin/App.kt' }],
+    [],
+    [{ c: tok.kw, t: '@Composable' }],
+    [
+      { c: tok.kw, t: 'fun ' },
+      { c: tok.fn, t: 'BifrostApp' },
+      { c: tok.punc, t: '()' },
+      { c: tok.plain, t: ' ' },
+      { c: tok.punc, t: '{' },
+    ],
+    [
+      { c: tok.plain, t: '  ' },
+      { c: tok.kw, t: 'val ' },
+      { c: tok.plain, t: 'platform ' },
+      { c: tok.punc, t: '= ' },
+      { c: tok.fn, t: 'currentPlatform' },
+      { c: tok.punc, t: '()' },
+    ],
+    [
+      { c: tok.plain, t: '  ' },
+      { c: tok.fn, t: 'Surface' },
+      { c: tok.punc, t: '(' },
+      { c: tok.plain, t: 'Modifier.' },
+      { c: tok.fn, t: 'fillMaxSize' },
+      { c: tok.punc, t: '()) {' },
+    ],
+    [
+      { c: tok.plain, t: '    ' },
+      { c: tok.fn, t: 'Text' },
+      { c: tok.punc, t: '(' },
+      { c: tok.str, t: '"Hello, ' },
+      { c: tok.punc, t: '${' },
+      { c: tok.plain, t: 'platform.name' },
+      { c: tok.punc, t: '}' },
+      { c: tok.str, t: '"' },
+      { c: tok.punc, t: ')' },
+    ],
+    [{ c: tok.plain, t: '  ' }, { c: tok.punc, t: '}' }],
+    [{ c: tok.punc, t: '}' }],
+  ];
+
+  return (
+    <div style={termStyles.wrap}>
+      <div style={termStyles.titlebar}>
+        <div style={termStyles.dots}>
+          <div style={termStyles.dot('#ff5f57')} />
+          <div style={termStyles.dot('#febc2e')} />
+          <div style={termStyles.dot('#28c840')} />
+        </div>
+        <div style={termStyles.title}>App.kt — commonMain</div>
+        <div style={{ fontSize: 10, color: 'var(--text-dark-3)', display: 'flex', gap: 6, alignItems: 'center' }}>
+          <div style={{ width: 5, height: 5, borderRadius: '50%', background: '#22c55e' }}/>
+          Bifrost 1.4.2
+        </div>
+      </div>
+      <div style={termStyles.body}>
+        {lines.map((segs, i) => (
+          <div key={i} style={termStyles.line}>
+            <span style={termStyles.gut}>{i + 1}</span>
+            <span>
+              {segs.length === 0 ? '\u00a0' : segs.map((s, j) => (
+                <span key={j} style={{ color: s.c }}>{s.t}</span>
+              ))}
+            </span>
+          </div>
+        ))}
+        <div style={{ ...termStyles.line, marginTop: 4 }}>
+          <span style={termStyles.gut}></span>
+          <span style={{ color: tok.dim, fontSize: 11 }}>
+            ─── building to {platforms.length} targets ───
+          </span>
+        </div>
+      </div>
+      <div style={termStyles.platforms}>
+        <div style={termStyles.pRow}>
+          {platforms.map((p, i) => {
+            const on = i < active;
+            return (
+              <div key={i} style={termStyles.pBadge(on)} title={p.sub}>
+                <div style={termStyles.pCheck(on)} />
+                <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2, minWidth: 0 }}>
+                  <span style={{ fontWeight: 600, color: on ? '#fff' : 'var(--text-dark-3)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</span>
+                  <span style={{ fontSize: 9, color: 'var(--text-dark-3)', whiteSpace: 'nowrap' }}>{p.sub}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Hero({ lang }) {
+  const t = I18N[lang].hero;
+  return (
+    <section style={heroStyles.wrap}>
+      <div style={heroStyles.grid} />
+      <div style={heroStyles.aurora} />
+      <div style={heroStyles.inner}>
+        <div>
+          <div style={heroStyles.eyebrow}>
+            <div style={heroStyles.eyebrowDot} />
+            <span>{t.eyebrow}</span>
+          </div>
+          <h1 style={heroStyles.h1}>
+            {t.title1}<br/>
+            <span style={heroStyles.h1line2}>{t.title2}</span>
+          </h1>
+          <p style={heroStyles.sub}>{t.sub}</p>
+          <div style={heroStyles.ctas}>
+            <a href="https://www.openharmony.cn/community/sig" target="_blank" rel="noopener" style={{ ...heroStyles.ctaPrimary, textDecoration: 'none' }}>
+              {t.ctaPrimary}
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </a>
+            <a href="#docs" style={{ ...heroStyles.ctaSecondary, textDecoration: 'none' }}>
+              {t.ctaSecondary}
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </a>
+          </div>
+          <div style={heroStyles.metaStrip}>
+            <div style={heroStyles.metaItem}>
+              <div style={heroStyles.metaV}>LLVM 19.1</div>
+              <div style={heroStyles.metaL}>Compiler</div>
+            </div>
+            <div style={heroStyles.metaItem}>
+              <div style={heroStyles.metaV}>6,000+</div>
+              <div style={heroStyles.metaL}>Native APIs</div>
+            </div>
+            <div style={heroStyles.metaItem}>
+              <div style={heroStyles.metaV}>40%</div>
+              <div style={heroStyles.metaL}>Faster builds</div>
+            </div>
+            <div style={heroStyles.metaItem}>
+              <div style={heroStyles.metaV}>5</div>
+              <div style={heroStyles.metaL}>Platforms</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <CodeHero />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+Object.assign(window, { Hero });
+
+
+// Why Bifrost — 2x2 cards with multiple layouts via Tweaks
+
+const featStyles = {
+  wrap: { padding: '120px 32px', background: '#fff', borderBottom: '1px solid var(--border)' },
+  inner: { maxWidth: 1280, margin: '0 auto' },
+  head: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, marginBottom: 64, alignItems: 'end' },
+  eyebrow: {
+    fontSize: 12, fontFamily: 'JetBrains Mono, monospace',
+    color: 'var(--text-3)', marginBottom: 16, letterSpacing: '0.04em',
+  },
+  title: {
+    fontSize: 'clamp(36px, 4.5vw, 56px)', fontWeight: 700,
+    letterSpacing: '-0.03em', lineHeight: 1.05, color: 'var(--text)',
+  },
+  sub: { fontSize: 17, lineHeight: 1.5, color: 'var(--text-2)', maxWidth: 460 },
+};
+
+const cardStyles = {
+  grid: {
+    display: 'grid',
+    gridTemplateColumns: '1fr 1fr',
+    gap: 0,
+    border: '1px solid var(--border)',
+    borderRadius: 16,
+    overflow: 'hidden',
+    background: '#fff',
+  },
+  cell: {
+    position: 'relative',
+    padding: 40,
+    borderRight: '1px solid var(--border)',
+    borderBottom: '1px solid var(--border)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 20,
+    minHeight: 460,
+  },
+  tag: {
+    fontSize: 11, fontFamily: 'JetBrains Mono, monospace',
+    color: 'var(--text-3)', letterSpacing: '0.06em',
+    display: 'flex', alignItems: 'center', gap: 8,
+  },
+  cardTitle: {
+    fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em',
+    color: 'var(--text)', marginTop: 4,
+  },
+  tagline: { fontSize: 15, color: 'var(--text)', fontWeight: 500, lineHeight: 1.5 },
+  body: { fontSize: 14, color: 'var(--text-2)', lineHeight: 1.6 },
+  preview: {
+    marginLeft: 8,
+    padding: '2px 8px',
+    fontSize: 10,
+    fontFamily: 'JetBrains Mono, monospace',
+    background: 'var(--brand-grad)',
+    color: '#fff',
+    borderRadius: 4,
+    letterSpacing: '0.04em',
+    fontWeight: 600,
+  },
+  viz: {
+    marginTop: 'auto',
+    borderRadius: 10,
+    background: 'var(--bg-subtle)',
+    border: '1px solid var(--border)',
+    padding: 16,
+    minHeight: 140,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+};
+
+// ─── Mini visualizations per card ──────────────────────────
+function Viz01() {
+  // Build pipeline: .kt → IR → LLVM → Binary + before/after bar
+  return (
+    <div style={{ width: '100%' }}>
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        gap: 6, fontFamily: 'JetBrains Mono, monospace', fontSize: 10,
+        color: 'var(--text-2)', marginBottom: 14,
+      }}>
+        {['.kt', 'IR', 'LLVM IR', '.so/.kexe'].map((s, i) => (
+          <React.Fragment key={i}>
+            <div style={{
+              padding: '6px 10px', background: '#fff',
+              border: '1px solid var(--border)', borderRadius: 6,
+              fontWeight: 600, color: 'var(--text)',
+            }}>{s}</div>
+            {i < 3 && <div style={{ flex: 1, height: 1, background: 'var(--border)', position: 'relative' }}>
+              <div style={{ position: 'absolute', right: -3, top: -3, width: 6, height: 6,
+                borderRight: '1px solid var(--text-3)', borderTop: '1px solid var(--text-3)',
+                transform: 'rotate(45deg)' }}/>
+            </div>}
+          </React.Fragment>
+        ))}
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontFamily: 'JetBrains Mono, monospace', fontSize: 11 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span style={{ width: 46, color: 'var(--text-3)' }}>before</span>
+          <div style={{ flex: 1, height: 8, background: '#eee', borderRadius: 4, overflow: 'hidden' }}>
+            <div style={{ width: '100%', height: '100%', background: '#d4d6dc' }}/>
+          </div>
+          <span style={{ color: 'var(--text)', fontWeight: 600 }}>46s</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span style={{ width: 46, color: 'var(--text-3)' }}>after</span>
+          <div style={{ flex: 1, height: 8, background: '#eee', borderRadius: 4, overflow: 'hidden' }}>
+            <div style={{ width: '63%', height: '100%', background: 'var(--brand-grad-flat)' }}/>
+          </div>
+          <span style={{ color: 'var(--text)', fontWeight: 600 }}>29s</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Viz02() {
+  // API coverage bars by module
+  const mods = [
+    { n: 'UI', v: 92 },
+    { n: 'Net', v: 88 },
+    { n: 'FS', v: 96 },
+    { n: 'Media', v: 74 },
+    { n: 'HMS', v: 81 },
+    { n: 'Dev', v: 90 },
+  ];
+  return (
+    <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4,
+        fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: 'var(--text-3)' }}>
+        <span>module coverage</span><span>6,042 fn</span>
+      </div>
+      {mods.map((m, i) => (
+        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'JetBrains Mono, monospace', fontSize: 10 }}>
+          <span style={{ width: 40, color: 'var(--text-2)' }}>{m.n}</span>
+          <div style={{ flex: 1, height: 6, background: '#eee', borderRadius: 3, overflow: 'hidden' }}>
+            <div style={{ width: `${m.v}%`, height: '100%', background: i % 2 ? 'var(--brand-grad-flat)' : 'var(--text)' }}/>
+          </div>
+          <span style={{ width: 32, textAlign: 'right', color: 'var(--text)', fontWeight: 600 }}>{m.v}%</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Viz03() {
+  // Dual rendering pipeline diagram
+  return (
+    <div style={{ width: '100%', fontFamily: 'JetBrains Mono, monospace', fontSize: 10 }}>
+      <div style={{ textAlign: 'center', marginBottom: 10 }}>
+        <div style={{ display: 'inline-block', padding: '6px 12px', background: '#fff',
+          border: '1px solid var(--border)', borderRadius: 6, fontWeight: 600, color: 'var(--text)' }}>
+          XComponent
+        </div>
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'center', gap: 2, marginBottom: 8 }}>
+        <div style={{ width: 1, height: 16, background: 'var(--border)' }}/>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+        <div style={{
+          padding: 10, background: '#fff', border: '1px solid var(--border)',
+          borderRadius: 6, textAlign: 'center',
+        }}>
+          <div style={{ fontWeight: 600, color: 'var(--text)' }}>Skia Path</div>
+          <div style={{ color: 'var(--text-3)', marginTop: 2 }}>EGL + frame cb</div>
+        </div>
+        <div style={{
+          padding: 10, background: '#fff', border: '1px solid var(--border)',
+          borderRadius: 6, textAlign: 'center',
+        }}>
+          <div style={{ fontWeight: 600, color: 'var(--text)' }}>ArkUI Path</div>
+          <div style={{ color: 'var(--text-3)', marginTop: 2 }}>RenderNode</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Viz04() {
+  // AI workflow
+  const steps = ['prompt', 'plan', 'build', 'debug', 'trace'];
+  return (
+    <div style={{ width: '100%' }}>
+      <div style={{
+        padding: '8px 12px', background: '#fff', border: '1px solid var(--border)',
+        borderRadius: 6, fontFamily: 'JetBrains Mono, monospace', fontSize: 10,
+        color: 'var(--text-2)', marginBottom: 10,
+      }}>
+        <span style={{ color: 'var(--text-3)' }}>$ </span>
+        <span>"fix crash on OHOS API 12 when opening camera"</span>
+      </div>
+      <div style={{ display: 'flex', gap: 6, alignItems: 'center', justifyContent: 'space-between' }}>
+        {steps.map((s, i) => (
+          <React.Fragment key={i}>
+            <div style={{
+              padding: '4px 8px',
+              fontFamily: 'JetBrains Mono, monospace', fontSize: 10,
+              background: i === 2 ? 'var(--brand-grad-flat)' : '#fff',
+              color: i === 2 ? '#fff' : 'var(--text)',
+              border: i === 2 ? 'none' : '1px solid var(--border)',
+              borderRadius: 4, fontWeight: 600,
+            }}>{s}</div>
+            {i < steps.length - 1 && <div style={{ flex: 1, height: 1, background: 'var(--border)' }}/>}
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const VIZ = [Viz01, Viz02, Viz03, Viz04];
+
+// ─── Layouts ───────────────────────────────────────────────
+function GridLayout({ cards }) {
+  return (
+    <div style={{ ...cardStyles.grid, marginRight: -1, marginBottom: -1 }}>
+      {cards.map((c, i) => {
+        const V = VIZ[i];
+        return (
+          <div key={i} style={cardStyles.cell}>
+            <div style={cardStyles.tag}>
+              <span>{c.tag}</span>
+              {c.preview && <span style={cardStyles.preview}>🧪 PREVIEW</span>}
+            </div>
+            <div style={cardStyles.cardTitle}>{c.title}</div>
+            <div style={cardStyles.tagline}>{c.tagline}</div>
+            <div style={cardStyles.body}>{c.body}</div>
+            <div style={cardStyles.viz}><V /></div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function TabsLayout({ cards }) {
+  const [sel, setSel] = React.useState(0);
+  const c = cards[sel];
+  const V = VIZ[sel];
+  return (
+    <div style={{
+      border: '1px solid var(--border)', borderRadius: 16, overflow: 'hidden', background: '#fff',
+    }}>
+      <div style={{ display: 'flex', borderBottom: '1px solid var(--border)' }}>
+        {cards.map((card, i) => (
+          <button key={i} onClick={() => setSel(i)} style={{
+            flex: 1, padding: '16px 20px', background: sel === i ? '#fff' : 'var(--bg-subtle)',
+            border: 'none', borderRight: i < cards.length - 1 ? '1px solid var(--border)' : 'none',
+            textAlign: 'left', cursor: 'pointer',
+            color: sel === i ? 'var(--text)' : 'var(--text-3)',
+            position: 'relative',
+          }}>
+            {sel === i && <div style={{
+              position: 'absolute', top: -1, left: 0, right: 0, height: 2,
+              background: 'var(--brand-grad-flat)',
+            }}/>}
+            <div style={{ fontSize: 11, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-3)', marginBottom: 4 }}>{card.tag}</div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: sel === i ? 'var(--text)' : 'var(--text-2)' }}>{card.title}</div>
+          </button>
+        ))}
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0 }}>
+        <div style={{ padding: 48, borderRight: '1px solid var(--border)' }}>
+          <div style={{ ...cardStyles.cardTitle, fontSize: 32, marginBottom: 16 }}>{c.title}</div>
+          <div style={{ ...cardStyles.tagline, marginBottom: 20, fontSize: 17 }}>{c.tagline}</div>
+          <div style={{ ...cardStyles.body, fontSize: 15 }}>{c.body}</div>
+        </div>
+        <div style={{ padding: 48, background: 'var(--bg-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '100%' }}><V /></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ExpandLayout({ cards }) {
+  const [open, setOpen] = React.useState(0);
+  return (
+    <div style={{ border: '1px solid var(--border)', borderRadius: 16, overflow: 'hidden', background: '#fff' }}>
+      {cards.map((c, i) => {
+        const isOpen = open === i;
+        const V = VIZ[i];
+        return (
+          <div key={i} style={{
+            borderBottom: i < cards.length - 1 ? '1px solid var(--border)' : 'none',
+          }}>
+            <button onClick={() => setOpen(isOpen ? -1 : i)} style={{
+              width: '100%', padding: '24px 32px', background: 'transparent', border: 'none',
+              display: 'flex', alignItems: 'center', gap: 20, textAlign: 'left', cursor: 'pointer',
+            }}>
+              <div style={{
+                fontFamily: 'JetBrains Mono, monospace', fontSize: 12,
+                color: 'var(--text-3)', width: 80,
+              }}>{c.tag}</div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.015em' }}>{c.title}</div>
+                <div style={{ fontSize: 14, color: 'var(--text-2)', marginTop: 4 }}>{c.tagline}</div>
+              </div>
+              <div style={{
+                width: 32, height: 32, borderRadius: '50%',
+                border: '1px solid var(--border)', display: 'flex',
+                alignItems: 'center', justifyContent: 'center',
+                transform: isOpen ? 'rotate(45deg)' : 'rotate(0)',
+                transition: 'transform .2s',
+                color: 'var(--text-2)',
+              }}>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
+              </div>
+            </button>
+            {isOpen && (
+              <div style={{
+                padding: '8px 32px 32px 132px',
+                display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 32, alignItems: 'center',
+              }}>
+                <div style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.65 }}>{c.body}</div>
+                <div style={{
+                  padding: 20, background: 'var(--bg-subtle)',
+                  border: '1px solid var(--border)', borderRadius: 10,
+                }}><V /></div>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function ScrollLayout({ cards }) {
+  // Sticky left card, cycle visuals on scroll (simplified: vertical stack w/ alternating sides)
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 80 }}>
+      {cards.map((c, i) => {
+        const V = VIZ[i];
+        const flip = i % 2 === 1;
+        return (
+          <div key={i} style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: 64,
+            alignItems: 'center',
+            direction: flip ? 'rtl' : 'ltr',
+          }}>
+            <div style={{ direction: 'ltr' }}>
+              <div style={cardStyles.tag}>
+                <span>{c.tag}</span>
+                {c.preview && <span style={cardStyles.preview}>🧪 PREVIEW</span>}
+              </div>
+              <div style={{ ...cardStyles.cardTitle, fontSize: 36, marginTop: 16, marginBottom: 16 }}>{c.title}</div>
+              <div style={{ ...cardStyles.tagline, marginBottom: 20, fontSize: 18 }}>{c.tagline}</div>
+              <div style={{ ...cardStyles.body, fontSize: 15 }}>{c.body}</div>
+            </div>
+            <div style={{
+              direction: 'ltr',
+              padding: 32, background: 'var(--bg-subtle)',
+              border: '1px solid var(--border)', borderRadius: 14,
+              minHeight: 240, display: 'flex', alignItems: 'center',
+            }}>
+              <V />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Features({ lang, layout }) {
+  const t = I18N[lang].features;
+  const L = { grid: GridLayout, tabs: TabsLayout, expand: ExpandLayout, scroll: ScrollLayout }[layout] || GridLayout;
+  return (
+    <section style={featStyles.wrap}>
+      <div style={featStyles.inner}>
+        <div style={featStyles.head}>
+          <div>
+            <div style={featStyles.eyebrow}>{t.eyebrow}</div>
+            <h2 style={featStyles.title}>{t.title}</h2>
+          </div>
+          <div style={featStyles.sub}>{t.sub}</div>
+        </div>
+        <L cards={t.cards} />
+        <div style={{ marginTop: 48, textAlign: 'center' }}>
+          <a href="#products" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            padding: '12px 20px',
+            fontSize: 14, fontWeight: 600,
+            background: 'var(--text)', color: '#fff',
+            borderRadius: 10, textDecoration: 'none', cursor: 'pointer',
+          }}>
+            {t.cta}
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+Object.assign(window, { Features });
+
+
+// Partners logos (invented, fictional)
+
+const partStyles = {
+  wrap: { padding: '80px 32px', background: '#fff', borderBottom: '1px solid var(--border)' },
+  inner: { maxWidth: 1280, margin: '0 auto' },
+  head: { textAlign: 'center', marginBottom: 48 },
+  title: { fontSize: 24, fontWeight: 600, color: 'var(--text)', letterSpacing: '-0.015em', marginBottom: 8 },
+  sub: { fontSize: 14, color: 'var(--text-3)', fontFamily: 'JetBrains Mono, monospace' },
+  marquee: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(6, 1fr)',
+    gap: 0,
+    border: '1px solid var(--border)',
+    borderRadius: 12,
+    overflow: 'hidden',
+  },
+  cell: {
+    height: 96,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRight: '1px solid var(--border)',
+    borderBottom: '1px solid var(--border)',
+    color: 'var(--text-2)',
+    fontSize: 17,
+    fontWeight: 600,
+    letterSpacing: '-0.01em',
+    gap: 8,
+    transition: 'background .15s',
+  },
+};
+
+// Fictional company names + simple inline marks
+const partners = [
+  { n: 'HUAWEI', m: 'circle' },
+  { n: 'TIKTOK', m: 'square' },
+  { n: 'WEIBO', m: 'ring' },
+  { n: 'REDNOTE', m: 'hex' },
+  { n: 'YOUTUBE', m: 'beam' },
+  { n: 'XINLANG', m: 'orbit' },
+  { n: 'KUAISHOU', m: 'fold' },
+  { n: 'Quantile', m: 'bars' },
+  { n: 'Basecamp Cloud', m: 'tri' },
+  { n: 'Fieldnote', m: 'line' },
+  { n: 'Twelvefold', m: 'cross' },
+  { n: 'Vantage OS', m: 'chevron' },
+];
+
+function Mark({ kind }) {
+  const c = 'var(--text-2)';
+  const s = 16;
+  switch (kind) {
+    case 'circle': return <svg width={s} height={s} viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" stroke={c} strokeWidth="1.6" fill="none"/><circle cx="8" cy="8" r="2" fill={c}/></svg>;
+    case 'square': return <svg width={s} height={s} viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2" fill={c}/><rect x="5" y="5" width="6" height="6" rx="1" fill="#fff"/></svg>;
+    case 'ring': return <svg width={s} height={s} viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" stroke={c} strokeWidth="3" fill="none"/></svg>;
+    case 'hex': return <svg width={s} height={s} viewBox="0 0 16 16"><polygon points="8,2 13.2,5 13.2,11 8,14 2.8,11 2.8,5" fill={c}/></svg>;
+    case 'beam': return <svg width={s} height={s} viewBox="0 0 16 16"><path d="M2 8h12M4 5h8M6 11h4" stroke={c} strokeWidth="2" strokeLinecap="round"/></svg>;
+    case 'orbit': return <svg width={s} height={s} viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="2.4" stroke={c} strokeWidth="1.4" fill="none" transform="rotate(45 8 8)"/><circle cx="8" cy="8" r="2" fill={c}/></svg>;
+    case 'fold': return <svg width={s} height={s} viewBox="0 0 16 16"><path d="M2 14L8 2L14 14L8 10Z" fill={c}/></svg>;
+    case 'bars': return <svg width={s} height={s} viewBox="0 0 16 16"><rect x="2" y="8" width="2.5" height="6" fill={c}/><rect x="6.75" y="5" width="2.5" height="9" fill={c}/><rect x="11.5" y="2" width="2.5" height="12" fill={c}/></svg>;
+    case 'tri': return <svg width={s} height={s} viewBox="0 0 16 16"><polygon points="8,2 14,13 2,13" fill={c}/></svg>;
+    case 'line': return <svg width={s} height={s} viewBox="0 0 16 16"><path d="M2 10L6 6L10 10L14 4" stroke={c} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+    case 'cross': return <svg width={s} height={s} viewBox="0 0 16 16"><path d="M2 2L14 14M14 2L2 14" stroke={c} strokeWidth="2.4" strokeLinecap="round"/></svg>;
+    case 'chevron': return <svg width={s} height={s} viewBox="0 0 16 16"><path d="M3 4L8 8L3 12M8 4L13 8L8 12" stroke={c} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+    default: return null;
+  }
+}
+
+function Partners({ lang }) {
+  const t = I18N[lang].partners;
+  return (
+    <section style={partStyles.wrap}>
+      <div style={partStyles.inner}>
+        <div style={partStyles.head}>
+          <div style={partStyles.title}>{t.title}</div>
+          <div style={partStyles.sub}>{t.sub}</div>
+        </div>
+        <div style={partStyles.marquee}>
+          {partners.map((p, i) => (
+            <div key={i} style={partStyles.cell}
+              onMouseEnter={(e) => e.currentTarget.style.background = 'var(--bg-subtle)'}
+              onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+            >
+              <Mark kind={p.m} />
+              <span>{p.n}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+Object.assign(window, { Partners });
+
+
+// Stats + Community sections
+
+const statStyles = {
+  wrap: { padding: '120px 32px', background: 'var(--bg-soft)', borderBottom: '1px solid var(--border)' },
+  inner: { maxWidth: 1280, margin: '0 auto' },
+  eyebrow: {
+    fontSize: 12, fontFamily: 'JetBrains Mono, monospace',
+    color: 'var(--text-3)', marginBottom: 16, letterSpacing: '0.04em',
+    textAlign: 'center',
+  },
+  title: {
+    fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 700,
+    letterSpacing: '-0.03em', lineHeight: 1.1, color: 'var(--text)',
+    textAlign: 'center', marginBottom: 64, maxWidth: 720, marginLeft: 'auto', marginRight: 'auto',
+  },
+  grid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(3, 1fr)',
+    gridTemplateRows: 'repeat(2, 1fr)',
+    border: '1px solid var(--border)',
+    borderRadius: 16,
+    overflow: 'hidden',
+    background: '#fff',
+  },
+  cell: {
+    padding: '40px 32px',
+    borderRight: '1px solid var(--border)',
+    borderBottom: '1px solid var(--border)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 8,
+    minHeight: 180,
+    position: 'relative',
+  },
+  v: {
+    fontSize: 'clamp(40px, 4.5vw, 56px)',
+    fontWeight: 700,
+    letterSpacing: '-0.04em',
+    color: 'var(--text)',
+    lineHeight: 1,
+    fontFeatureSettings: '"tnum", "ss01"',
+  },
+  l: { fontSize: 13, color: 'var(--text-2)', fontFamily: 'JetBrains Mono, monospace' },
+  idx: {
+    position: 'absolute', top: 16, right: 20,
+    fontSize: 10, color: 'var(--text-3)',
+    fontFamily: 'JetBrains Mono, monospace',
+  },
+};
+
+function Stats({ lang }) {
+  const t = I18N[lang].stats;
+  return (
+    <section style={statStyles.wrap}>
+      <div style={statStyles.inner}>
+        <div style={statStyles.eyebrow}>{'\u00a0'}</div>
+        <h2 style={{...statStyles.title, color: 'rgb(0, 0, 1)'}}>
+          {lang === 'zh' ? '不止于方案，' : 'Built with numbers,'}
+          <br/>
+          <span style={{
+            background: 'var(--brand-grad)', WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+          }}>{lang === 'zh' ? '用数字交付。' : 'not narratives.'}</span>
+        </h2>
+        <div style={{ ...statStyles.grid, marginRight: -1, marginBottom: -1 }}>
+          {t.items.map((it, i) => (
+            <div key={i} style={statStyles.cell}>
+              <div style={statStyles.idx}>0{i + 1}</div>
+              <div style={statStyles.v}>{it.value}</div>
+              <div style={statStyles.l}>{it.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Community CTA ─────────────────────────────────────────
+const commStyles = {
+  wrap: {
+    padding: '120px 32px',
+    background: 'var(--bg-dark)',
+    color: '#fff',
+    position: 'relative',
+    overflow: 'hidden',
+  },
+  aurora: {
+    position: 'absolute', top: '50%', left: '50%',
+    transform: 'translate(-50%, -50%)',
+    width: '1200px', height: '700px',
+    background: 'radial-gradient(ellipse at center, rgba(162,87,255,0.22), rgba(255,78,184,0.14) 35%, rgba(61,214,245,0.1) 65%, transparent 80%)',
+    filter: 'blur(40px)',
+    pointerEvents: 'none',
+  },
+  grid: {
+    position: 'absolute', inset: 0,
+    backgroundImage: `linear-gradient(var(--border-dark) 1px, transparent 1px), linear-gradient(90deg, var(--border-dark) 1px, transparent 1px)`,
+    backgroundSize: '56px 56px',
+    maskImage: 'radial-gradient(ellipse 60% 60% at 50% 50%, black 30%, transparent 80%)',
+    WebkitMaskImage: 'radial-gradient(ellipse 60% 60% at 50% 50%, black 30%, transparent 80%)',
+    opacity: 0.4,
+    pointerEvents: 'none',
+  },
+  inner: {
+    position: 'relative',
+    maxWidth: 980,
+    margin: '0 auto',
+    textAlign: 'center',
+  },
+  title: {
+    fontSize: 'clamp(48px, 6vw, 84px)',
+    fontWeight: 700,
+    letterSpacing: '-0.035em',
+    lineHeight: 1.02,
+    marginBottom: 24,
+  },
+  grad: {
+    background: 'var(--brand-grad)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    backgroundClip: 'text',
+  },
+  sub: {
+    fontSize: 18, color: 'var(--text-dark-2)', lineHeight: 1.5,
+    maxWidth: 520, margin: '0 auto 40px',
+  },
+  ctas: { display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' },
+  ctaPrimary: {
+    padding: '14px 22px',
+    fontSize: 15,
+    fontWeight: 600,
+    background: '#fff',
+    color: '#000',
+    border: 'none',
+    borderRadius: 10,
+    cursor: 'pointer',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 8,
+  },
+  ctaSecondary: {
+    padding: '14px 22px',
+    fontSize: 15,
+    fontWeight: 500,
+    background: 'transparent',
+    color: '#fff',
+    border: '1px solid var(--border-dark-2)',
+    borderRadius: 10,
+    cursor: 'pointer',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 8,
+  },
+};
+
+function Community({ lang }) {
+  const t = I18N[lang].community;
+  return (
+    <section style={commStyles.wrap}>
+      <div style={commStyles.grid}/>
+      <div style={commStyles.aurora}/>
+      <div style={commStyles.inner}>
+        <h2 style={commStyles.title}>
+          {t.title}<br/>
+          <span style={commStyles.grad}>{t.title2}</span>
+        </h2>
+        <p style={commStyles.sub}>{t.sub}</p>
+        <div style={commStyles.ctas}>
+          <a href="https://www.openharmony.cn/community/sig" target="_blank" rel="noopener" style={{ ...commStyles.ctaPrimary, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            {t.cta}
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </a>
+          <a href="#docs" style={{ ...commStyles.ctaSecondary, textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
+            {t.cta2}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+Object.assign(window, { Stats, Community });
+
+
+// Products page — restructured per updated PRD
+// Sections: Hero → Platform showcase → Why Bifrost (4 deep-dive cards) → 5-layer arch → Try Bifrost (download)
+
+const prodStyles = {
+  // ── Hero ───────────────────────────────────────
+  heroWrap: {
+    position: 'relative', background: 'var(--bg-dark)', color: '#fff',
+    overflow: 'hidden', borderBottom: '1px solid var(--border-dark)',
+  },
+  heroGrid: {
+    position: 'absolute', inset: 0,
+    backgroundImage: `linear-gradient(var(--border-dark) 1px, transparent 1px), linear-gradient(90deg, var(--border-dark) 1px, transparent 1px)`,
+    backgroundSize: '56px 56px',
+    maskImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%)',
+    WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%)',
+    opacity: 0.5, pointerEvents: 'none',
+  },
+  heroInner: {
+    position: 'relative', maxWidth: 1280, margin: '0 auto',
+    padding: '108px 32px 100px', textAlign: 'center',
+  },
+  eyebrow: {
+    display: 'inline-block', padding: '6px 12px',
+    fontSize: 12, fontFamily: 'JetBrains Mono, monospace',
+    color: '#d4d6dc', background: 'rgba(255,255,255,0.04)',
+    border: '1px solid var(--border-dark-2)', borderRadius: 999,
+    marginBottom: 24,
+  },
+  h1: {
+    fontSize: 'clamp(48px, 6vw, 88px)', fontWeight: 700,
+    lineHeight: 1.02, letterSpacing: '-0.035em', marginBottom: 22,
+  },
+  grad: {
+    background: 'var(--brand-grad)', WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+  },
+  sub: { fontSize: 18, color: 'var(--text-dark-2)', maxWidth: 640, margin: '0 auto 32px', lineHeight: 1.55 },
+  ctas: { display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' },
+  ctaP: { padding: '12px 20px', fontSize: 14, fontWeight: 600, background: '#fff', color: '#000', border: 'none', borderRadius: 10, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8 },
+  ctaS: { padding: '12px 20px', fontSize: 14, fontWeight: 500, background: 'transparent', color: '#fff', border: '1px solid var(--border-dark-2)', borderRadius: 10, cursor: 'pointer' },
+
+  // ── Shared section ─────────────────────────────
+  section: { padding: '112px 32px', borderBottom: '1px solid var(--border)' },
+  inner: { maxWidth: 1280, margin: '0 auto' },
+  secEyebrow: { fontSize: 12, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-3)', marginBottom: 14, letterSpacing: '0.04em' },
+  secTitle: { fontSize: 'clamp(36px, 4.4vw, 56px)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.06, color: 'var(--text)' },
+  secSub: { fontSize: 17, color: 'var(--text-2)', maxWidth: 600, lineHeight: 1.55, marginTop: 14 },
+};
+
+// ─── Hero ──────────────────────────────────────────────────
+function ProdHero({ lang }) {
+  const t = I18N_PRODUCTS[lang].hero;
+  return (
+    <section style={prodStyles.heroWrap}>
+      <div style={prodStyles.heroGrid} />
+      <div style={prodStyles.heroInner}>
+        <div style={prodStyles.eyebrow}>{t.eyebrow}</div>
+        <h1 style={prodStyles.h1}>
+          {t.title1}<br/><span style={prodStyles.grad}>{t.title2}</span>
+        </h1>
+        <p style={prodStyles.sub}>{t.sub}</p>
+        <div style={prodStyles.ctas}>
+          <a href="#platforms" style={{ ...prodStyles.ctaP, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8 }}>{t.ctaPrimary}
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </a>
+          <a href="#docs" style={{ ...prodStyles.ctaS, textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>{t.ctaSecondary}</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Platform showcase (device-like frames) ────────────────
+const platIcons = {
+  android: <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="6" y="12" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="1.6"/><path d="M10 12V9M22 12V9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/><circle cx="12" cy="18" r="1" fill="currentColor"/><circle cx="20" cy="18" r="1" fill="currentColor"/></svg>,
+  ios: <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="9" y="4" width="14" height="24" rx="3" stroke="currentColor" strokeWidth="1.6"/><circle cx="16" cy="25" r="0.9" fill="currentColor"/><path d="M14 7h4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/></svg>,
+  harmony: <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M6 8c4 0 4 8 10 8s6-8 10-8M6 24c4 0 4-8 10-8s6 8 10 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>,
+  desktop: <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="24" height="16" rx="2" stroke="currentColor" strokeWidth="1.6"/><path d="M11 26h10M16 22v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>,
+  web: <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="currentColor" strokeWidth="1.6"/><ellipse cx="16" cy="16" rx="5" ry="11" stroke="currentColor" strokeWidth="1.6"/><path d="M5 16h22" stroke="currentColor" strokeWidth="1.6"/></svg>,
+};
+
+function PlatformShowcase({ lang }) {
+  const t = I18N_PRODUCTS[lang].showcase;
+  return (
+    <section id="platforms" style={{ ...prodStyles.section, background: '#fff' }}>
+      <div style={prodStyles.inner}>
+        <div style={{ marginBottom: 56, maxWidth: 720 }}>
+          <div style={prodStyles.secEyebrow}>{t.eyebrow}</div>
+          <h2 style={prodStyles.secTitle}>{t.title}</h2>
+          <p style={prodStyles.secSub}>{t.sub}</p>
+        </div>
+
+        <div style={{
+          display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gridTemplateRows: 'auto auto',
+          gap: 12,
+        }}>
+          {/* HarmonyOS — hero card, spans 2 rows on left */}
+          {t.items.filter(i => i.flagship).map((p, i) => (
+            <div key={p.k} style={{
+              gridRow: 'span 2', padding: 36,
+              background: 'linear-gradient(160deg, #0a0b0f 0%, #1a0d2e 60%, #2d0a3f 100%)',
+              color: '#fff', borderRadius: 20, overflow: 'hidden', position: 'relative',
+              display: 'flex', flexDirection: 'column',
+            }}>
+              <div style={{
+                position: 'absolute', inset: 0,
+                backgroundImage: `radial-gradient(circle at 85% 20%, rgba(255, 78, 184, 0.25), transparent 50%), radial-gradient(circle at 15% 90%, rgba(61, 214, 245, 0.18), transparent 50%)`,
+                pointerEvents: 'none',
+              }}/>
+              <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div style={{ color: '#fff' }}>{platIcons[p.k]}</div>
+                  <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.02em' }}>{p.name}</div>
+                </div>
+                <div style={{
+                  fontSize: 10, fontFamily: 'JetBrains Mono, monospace', fontWeight: 600,
+                  letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 10px',
+                  borderRadius: 4, background: 'var(--brand-grad-flat)', color: '#fff',
+                }}>Flagship</div>
+              </div>
+              <p style={{ position: 'relative', fontSize: 16, lineHeight: 1.55, color: 'var(--text-dark-2)', marginBottom: 24, flex: 1 }}>{p.desc}</p>
+              <div style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {p.tags.map((tag, j) => (
+                  <span key={j} style={{
+                    padding: '5px 10px', fontSize: 11, fontFamily: 'JetBrains Mono, monospace',
+                    background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)',
+                    color: '#d4d6dc', borderRadius: 999,
+                  }}>{tag}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          {/* Other four platforms */}
+          {t.items.filter(i => !i.flagship).map((p) => (
+            <div key={p.k} style={{
+              padding: 24, background: 'var(--bg-soft)', borderRadius: 16,
+              border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: 12,
+              minHeight: 0,
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div style={{ color: 'var(--text)' }}>{platIcons[p.k]}</div>
+                <div style={{ fontSize: 18, fontWeight: 700, letterSpacing: '-0.01em', color: 'var(--text)' }}>{p.name}</div>
+              </div>
+              <p style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.55, flex: 1 }}>{p.desc}</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+                {p.tags.map((tag, j) => (
+                  <span key={j} style={{
+                    padding: '3px 8px', fontSize: 10, fontFamily: 'JetBrains Mono, monospace',
+                    background: '#fff', border: '1px solid var(--border)',
+                    color: 'var(--text-2)', borderRadius: 999,
+                  }}>{tag}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Why Bifrost — 4 deep-dive cards with visuals ──────────
+function WhyVisual({ kind }) {
+  if (kind === 'buildChart') {
+    return (
+      <div style={{
+        background: 'var(--bg-dark)', borderRadius: 12, padding: 20,
+        border: '1px solid var(--border-dark)', fontFamily: 'JetBrains Mono, monospace',
+      }}>
+        <div style={{ fontSize: 10, color: '#6a6d76', marginBottom: 14, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Build time · 368K LOC, 28 modules</div>
+        {[
+          { label: 'Vanilla K/N', ms: 46, pct: 100, color: '#6a6d76' },
+          { label: 'Bifrost', ms: 29, pct: 63, color: '#3dd6f5' },
+        ].map((row, i) => (
+          <div key={i} style={{ marginBottom: i === 0 ? 14 : 0 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#d4d6dc', marginBottom: 5 }}>
+              <span>{row.label}</span><span>{row.ms}s</span>
+            </div>
+            <div style={{ height: 10, background: '#1f2128', borderRadius: 3, overflow: 'hidden' }}>
+              <div style={{ width: `${row.pct}%`, height: '100%', background: row.color, transition: 'width 1s' }}/>
+            </div>
+          </div>
+        ))}
+        <div style={{ marginTop: 18, padding: '10px 12px', background: '#101218', border: '1px solid #1f2128', borderRadius: 6, fontSize: 11, color: '#a8abb4' }}>
+          <span style={{ color: '#22c55e' }}>→</span> 40% faster · gc-sections cached
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'apiMatrix') {
+    const mods = [
+      { n: 'ability', c: 412 }, { n: 'arkui', c: 689 }, { n: 'net', c: 234 },
+      { n: 'media', c: 558 }, { n: 'hms.camera', c: 187 }, { n: 'hms.push', c: 156 },
+      { n: 'hms.map', c: 312 }, { n: 'security', c: 201 }, { n: 'i18n', c: 148 },
+    ];
+    return (
+      <div style={{
+        background: 'var(--bg-dark)', borderRadius: 12, padding: 20,
+        border: '1px solid var(--border-dark)', fontFamily: 'JetBrains Mono, monospace',
+      }}>
+        <div style={{ fontSize: 10, color: '#6a6d76', marginBottom: 14, textTransform: 'uppercase', letterSpacing: '0.08em' }}>API Coverage · OHOS + HMS</div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+          {mods.map((m, i) => (
+            <div key={i} style={{ padding: '8px 10px', background: '#101218', border: '1px solid #1f2128', borderRadius: 5, display: 'flex', justifyContent: 'space-between', fontSize: 10 }}>
+              <span style={{ color: '#d4d6dc' }}>{m.n}</span>
+              <span style={{ color: '#3dd6f5' }}>{m.c}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop: 14, padding: '10px 12px', background: '#101218', border: '1px solid #1f2128', borderRadius: 6, fontSize: 11, color: '#a8abb4' }}>
+          <span style={{ color: '#ff4eb8' }}>weak</span> → <span style={{ color: '#22c55e' }}>throws Kotlin ex</span> on low API
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'dualPipeline') {
+    return (
+      <div style={{
+        background: 'var(--bg-dark)', borderRadius: 12, padding: 20,
+        border: '1px solid var(--border-dark)', fontFamily: 'JetBrains Mono, monospace',
+      }}>
+        <div style={{ fontSize: 10, color: '#6a6d76', marginBottom: 16, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Dual rendering pipeline</div>
+        <div style={{ textAlign: 'center', padding: '10px 14px', background: '#101218', border: '1px solid #1f2128', borderRadius: 6, fontSize: 12, color: '#fff', marginBottom: 14 }}>
+          XComponent (native container)
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          <div style={{ padding: 14, background: 'linear-gradient(135deg, #1a0d2e, #2d0a3f)', border: '1px solid #3dd6f5', borderRadius: 6, textAlign: 'center' }}>
+            <div style={{ fontSize: 11, color: '#3dd6f5', marginBottom: 4 }}>Pipeline A</div>
+            <div style={{ fontSize: 13, color: '#fff', fontWeight: 600, marginBottom: 3 }}>Skia</div>
+            <div style={{ fontSize: 10, color: '#a8abb4' }}>EGL + frame cb</div>
+          </div>
+          <div style={{ padding: 14, background: 'linear-gradient(135deg, #2d0a3f, #1a0d2e)', border: '1px solid #ff4eb8', borderRadius: 6, textAlign: 'center' }}>
+            <div style={{ fontSize: 11, color: '#ff4eb8', marginBottom: 4 }}>Pipeline B</div>
+            <div style={{ fontSize: 13, color: '#fff', fontWeight: 600, marginBottom: 3 }}>ArkUI</div>
+            <div style={{ fontSize: 10, color: '#a8abb4' }}>RenderNode</div>
+          </div>
+        </div>
+        <div style={{ marginTop: 14, padding: '10px 12px', background: '#101218', border: '1px solid #1f2128', borderRadius: 6, fontSize: 11, color: '#a8abb4' }}>
+          <span style={{ color: '#22c55e' }}>●</span> Material 3 · Navigation · adapted
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'aiFlow') {
+    const steps = ['NL command', 'AI orchestrator', 'Build · Run · Debug · Trace'];
+    return (
+      <div style={{
+        background: 'var(--bg-dark)', borderRadius: 12, padding: 20,
+        border: '1px solid var(--border-dark)', fontFamily: 'JetBrains Mono, monospace',
+      }}>
+        <div style={{ fontSize: 10, color: '#6a6d76', marginBottom: 16, textTransform: 'uppercase', letterSpacing: '0.08em' }}>AI workflow</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {steps.map((s, i) => (
+            <React.Fragment key={i}>
+              <div style={{
+                padding: '12px 14px', background: '#101218', border: '1px solid #1f2128',
+                borderRadius: 6, fontSize: 12, color: '#fff', display: 'flex',
+                justifyContent: 'space-between', alignItems: 'center',
+              }}>
+                <span>{s}</span>
+                <span style={{ fontSize: 10, color: '#6a6d76' }}>{i + 1}</span>
+              </div>
+              {i < steps.length - 1 && <div style={{ textAlign: 'center', color: '#3dd6f5', fontSize: 14, lineHeight: 1 }}>↓</div>}
+            </React.Fragment>
+          ))}
+        </div>
+        <div style={{ marginTop: 14, padding: '10px 12px', background: '#101218', border: '1px solid #1f2128', borderRadius: 6, fontSize: 11, color: '#a8abb4' }}>
+          <span style={{ color: '#a257ff' }}>Skills</span> → production-safe output
+        </div>
+      </div>
+    );
+  }
+  return null;
+}
+
+function WhyCard({ c, reverse }) {
+  return (
+    <div style={{
+      display: 'grid', gridTemplateColumns: reverse ? '1fr 1fr' : '1fr 1fr', gap: 48,
+      alignItems: 'center', padding: '56px 0', borderBottom: '1px solid var(--border)',
+    }}>
+      <div style={{ order: reverse ? 2 : 1 }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 16 }}>
+          <div style={{ fontSize: 12, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-3)' }}>{c.idx}</div>
+          <div style={{ fontSize: 12, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-2)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{c.kicker}</div>
+          {c.badge && (
+            <div style={{
+              fontSize: 10, fontFamily: 'JetBrains Mono, monospace', fontWeight: 600,
+              letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 7px',
+              borderRadius: 4, background: 'var(--brand-grad-flat)', color: '#fff',
+            }}>🧪 {c.badge}</div>
+          )}
+        </div>
+        <h3 style={{ fontSize: 'clamp(26px, 3.2vw, 38px)', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.12, color: 'var(--text)', marginBottom: 18 }}>
+          {c.tagline}
+        </h3>
+        <p style={{ fontSize: 15, color: 'var(--text-2)', lineHeight: 1.65, marginBottom: 24 }}>{c.body}</p>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, paddingTop: 20, borderTop: '1px solid var(--border)' }}>
+          {c.stats.map((s, i) => (
+            <div key={i}>
+              <div style={{ fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--text)' }}>{s.v}</div>
+              <div style={{ fontSize: 12, color: 'var(--text-3)', marginTop: 2 }}>{s.l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ order: reverse ? 1 : 2 }}>
+        <WhyVisual kind={c.visual} />
+      </div>
+    </div>
+  );
+}
+
+function Why({ lang }) {
+  const t = I18N_PRODUCTS[lang].why;
+  return (
+    <section id="why" style={{ ...prodStyles.section, background: '#fff', paddingBottom: 40 }}>
+      <div style={prodStyles.inner}>
+        <div style={{ marginBottom: 24, maxWidth: 720 }}>
+          <div style={prodStyles.secEyebrow}>{t.eyebrow}</div>
+          <h2 style={prodStyles.secTitle}>
+            {t.title}<br/><span style={prodStyles.grad}>{t.title2}</span>
+          </h2>
+          <p style={prodStyles.secSub}>{t.sub}</p>
+        </div>
+        <div>
+          {t.cards.map((c, i) => (
+            <WhyCard key={i} c={c} reverse={i % 2 === 1} />
+          ))}
+        </div>
+        <div style={{ padding: '40px 0 0' }}>
+          <button style={{
+            ...prodStyles.ctaP, background: 'var(--text)', color: '#fff',
+          }}>{t.cta}
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── 5-layer architecture (vertical stacked) ───────────────
+function Architecture({ lang }) {
+  const t = I18N_PRODUCTS[lang].arch;
+  const grads = [
+    'linear-gradient(135deg, #e0f7fe, #d4e9ff)',
+    'linear-gradient(135deg, #d4e9ff, #e4d6ff)',
+    'linear-gradient(135deg, #e4d6ff, #fce0ef)',
+    'linear-gradient(135deg, #fce0ef, #ffe2dc)',
+    'linear-gradient(135deg, #ffe2dc, #fff2d0)',
+  ];
+  return (
+    <section style={{ ...prodStyles.section, background: 'var(--bg-soft)' }}>
+      <div style={prodStyles.inner}>
+        <div style={{ marginBottom: 56, textAlign: 'center', maxWidth: 720, margin: '0 auto 56px' }}>
+          <div style={prodStyles.secEyebrow}>{t.eyebrow}</div>
+          <h2 style={prodStyles.secTitle}>
+            {t.title}<br/><span style={prodStyles.grad}>{t.title2}</span>
+          </h2>
+          <p style={{ ...prodStyles.secSub, margin: '14px auto 0' }}>{t.sub}</p>
+        </div>
+
+        <div style={{ maxWidth: 920, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 14 }}>
+          {t.layers.map((l, i) => (
+            <React.Fragment key={i}>
+              <div style={{
+                position: 'relative',
+                padding: '28px 32px',
+                background: grads[i],
+                borderRadius: 14,
+                border: '1px solid var(--border)',
+                display: 'grid',
+                gridTemplateColumns: '70px 1fr 1.2fr',
+                gap: 24, alignItems: 'center',
+                transform: `translateX(${i * 8}px)`,
+                maxWidth: `calc(100% - ${i * 8}px)`,
+              }}>
+                <div style={{ fontSize: 13, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-2)', fontWeight: 600 }}>{l.n}</div>
+                <div>
+                  <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.015em', color: 'var(--text)', marginBottom: 3 }}>{l.name}</div>
+                  <div style={{ fontSize: 12, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-3)' }}>{l.sub}</div>
+                </div>
+                <div style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.55 }}>{l.detail}</div>
+              </div>
+              {i < t.layers.length - 1 && (
+                <div style={{ textAlign: 'center', color: 'var(--text-3)', fontSize: 18, lineHeight: 1, transform: `translateX(${i * 8 + 4}px)` }}>↓</div>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Try Bifrost now ───────────────────────────────────────
+function DownloadCard({ d, icon }) {
+  return (
+    <div style={{
+      padding: 32, background: 'rgba(255,255,255,0.04)',
+      border: '1px solid var(--border-dark-2)', borderRadius: 16,
+      display: 'flex', flexDirection: 'column', gap: 16,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{
+          width: 44, height: 44, borderRadius: 10,
+          background: 'rgba(255,255,255,0.06)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff',
+        }}>{icon}</div>
+        <div>
+          <div style={{ fontSize: 18, fontWeight: 700, color: '#fff' }}>{d.os}</div>
+          <div style={{ fontSize: 12, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-dark-3)' }}>{d.arch}</div>
+        </div>
+      </div>
+      <div style={{ fontSize: 12, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-dark-3)' }}>
+        {d.size} · .zip
+      </div>
+      <button style={{
+        padding: '12px 18px', background: '#fff', color: '#000',
+        border: 'none', borderRadius: 10, fontSize: 14, fontWeight: 600,
+        cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+      }}>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v8m0 0L3 6m4 4l4-4M2 12h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        {d.label}
+      </button>
+    </div>
+  );
+}
+
+function TryNow({ lang }) {
+  const t = I18N_PRODUCTS[lang].tryNow;
+  return (
+    <section style={{
+      padding: '120px 32px', background: 'var(--bg-dark)', color: '#fff',
+      position: 'relative', overflow: 'hidden',
+    }}>
+      <div style={{
+        position: 'absolute', inset: 0,
+        backgroundImage: `linear-gradient(var(--border-dark) 1px, transparent 1px), linear-gradient(90deg, var(--border-dark) 1px, transparent 1px)`,
+        backgroundSize: '56px 56px',
+        maskImage: 'radial-gradient(ellipse 60% 60% at 50% 50%, black 30%, transparent 80%)',
+        WebkitMaskImage: 'radial-gradient(ellipse 60% 60% at 50% 50%, black 30%, transparent 80%)',
+        opacity: 0.4,
+      }}/>
+      <div style={{ position: 'relative', maxWidth: 960, margin: '0 auto', textAlign: 'center' }}>
+        <div style={{ ...prodStyles.secEyebrow, color: 'var(--text-dark-3)' }}>{t.eyebrow}</div>
+        <h2 style={{ fontSize: 'clamp(40px, 5vw, 64px)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 14 }}>
+          {t.title}
+        </h2>
+        <p style={{ fontSize: 17, color: 'var(--text-dark-2)', marginBottom: 40 }}>{t.sub}</p>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18, textAlign: 'left', marginBottom: 24 }}>
+          <DownloadCard d={t.mac} icon={
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.04c0-2.43 1.99-3.6 2.08-3.65-1.13-1.66-2.89-1.89-3.52-1.91-1.49-.15-2.92.88-3.68.88-.77 0-1.93-.86-3.18-.84-1.63.02-3.14.95-3.98 2.41-1.7 2.95-.43 7.3 1.22 9.69.81 1.17 1.77 2.48 3.02 2.44 1.21-.05 1.67-.78 3.14-.78 1.46 0 1.87.78 3.14.76 1.3-.02 2.12-1.19 2.91-2.37.92-1.36 1.3-2.68 1.32-2.75-.03-.01-2.52-.97-2.55-3.85l.08.07zM14.77 4.6c.67-.82 1.12-1.95.99-3.08-.96.04-2.12.64-2.81 1.45-.62.72-1.17 1.88-1.02 2.99 1.07.08 2.16-.54 2.84-1.36z"/></svg>
+          } />
+          <DownloadCard d={t.win} icon={
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.4l8-1.1v7.6H3V5.4zM12 4.2L22 3v8.9H12V4.2zM3 12.1h8v7.6l-8-1.1v-6.5zM12 12.1h10V21L12 19.8v-7.7z"/></svg>
+          } />
+        </div>
+
+        <p style={{ fontSize: 13, color: 'var(--text-dark-3)', lineHeight: 1.5 }}>{t.note}</p>
+      </div>
+    </section>
+  );
+}
+
+
+function ProductsPage({ lang }) {
+  return (
+    <>
+      <ProdHero lang={lang} />
+      <PlatformShowcase lang={lang} />
+      <Why lang={lang} />
+      <Architecture lang={lang} />
+      <TryNow lang={lang} />
+    </>
+  );
+}
+
+
+// About / Careers page
+// Sections: Hero → Mission pillars → Team grid → Careers (filter + job list + open app) → Contact
+
+const aboutStyles = {
+  heroWrap: {
+    position: 'relative', background: 'var(--bg-dark)', color: '#fff',
+    overflow: 'hidden', borderBottom: '1px solid var(--border-dark)',
+  },
+  heroGrid: {
+    position: 'absolute', inset: 0,
+    backgroundImage: `linear-gradient(var(--border-dark) 1px, transparent 1px), linear-gradient(90deg, var(--border-dark) 1px, transparent 1px)`,
+    backgroundSize: '56px 56px',
+    maskImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%)',
+    WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%)',
+    opacity: 0.5, pointerEvents: 'none',
+  },
+  heroInner: {
+    position: 'relative', maxWidth: 1000, margin: '0 auto',
+    padding: '120px 32px 100px', textAlign: 'left',
+  },
+  eyebrow: {
+    display: 'inline-block', padding: '6px 12px',
+    fontSize: 12, fontFamily: 'JetBrains Mono, monospace',
+    color: '#d4d6dc', background: 'rgba(255,255,255,0.04)',
+    border: '1px solid var(--border-dark-2)', borderRadius: 999,
+    marginBottom: 24,
+  },
+  h1: {
+    fontSize: 'clamp(44px, 5.8vw, 82px)', fontWeight: 700,
+    lineHeight: 1.03, letterSpacing: '-0.035em', marginBottom: 28,
+    maxWidth: 820,
+  },
+  grad: {
+    background: 'var(--brand-grad)', WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+  },
+  sub: { fontSize: 18, color: 'var(--text-dark-2)', maxWidth: 680, lineHeight: 1.6 },
+
+  section: { padding: '112px 32px', borderBottom: '1px solid var(--border)' },
+  inner: { maxWidth: 1280, margin: '0 auto' },
+  secEyebrow: { fontSize: 12, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-3)', marginBottom: 14, letterSpacing: '0.04em' },
+  secTitle: { fontSize: 'clamp(34px, 4.2vw, 52px)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.06, color: 'var(--text)' },
+  secSub: { fontSize: 17, color: 'var(--text-2)', maxWidth: 600, lineHeight: 1.55, marginTop: 14 },
+};
+
+function AboutHero({ lang }) {
+  const t = I18N_ABOUT[lang].hero;
+  return (
+    <section style={aboutStyles.heroWrap}>
+      <div style={aboutStyles.heroGrid} />
+      <div style={aboutStyles.heroInner}>
+        <div style={aboutStyles.eyebrow}>{t.eyebrow}</div>
+        <h1 style={aboutStyles.h1}>{t.title}</h1>
+        <p style={aboutStyles.sub}>{t.sub}</p>
+      </div>
+    </section>
+  );
+}
+
+// ─── Mission pillars ───────────────────────────────────────
+function Mission({ lang }) {
+  const t = I18N_ABOUT[lang].mission;
+  return (
+    <section style={{ ...aboutStyles.section, background: '#fff' }}>
+      <div style={aboutStyles.inner}>
+        <div style={{ marginBottom: 56, maxWidth: 720 }}>
+          <div style={aboutStyles.secEyebrow}>{t.eyebrow}</div>
+          <h2 style={aboutStyles.secTitle}>{t.title}</h2>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0, border: '1px solid var(--border)', borderRadius: 16, overflow: 'hidden' }}>
+          {t.pillars.map((p, i) => (
+            <div key={i} style={{
+              padding: '40px 36px',
+              borderRight: i < 2 ? '1px solid var(--border)' : 'none',
+              display: 'flex', flexDirection: 'column', gap: 16,
+              minHeight: 260, background: i === 1 ? 'var(--bg-soft)' : '#fff',
+            }}>
+              <div style={{ fontSize: 12, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-3)' }}>{p.n}</div>
+              <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--text)' }}>{p.h}</div>
+              <div style={{ fontSize: 15, color: 'var(--text-2)', lineHeight: 1.6 }}>{p.p}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Team grid with SVG avatars ────────────────────────────
+const avatarColors = [
+  ['#3dd6f5', '#0a0b0f'], ['#ff4eb8', '#ffffff'],
+  ['#a257ff', '#ffffff'], ['#ffd166', '#0a0b0f'],
+  ['#22c55e', '#0a0b0f'], ['#0a0b0f', '#ffffff'],
+];
+
+function TeamAvatar({ name, i }) {
+  const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2);
+  const [bg, fg] = avatarColors[i % avatarColors.length];
+  return (
+    <div style={{
+      width: '100%', aspectRatio: '1', borderRadius: 14,
+      background: `linear-gradient(135deg, ${bg}, ${bg}dd)`,
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      color: fg, fontSize: 42, fontWeight: 700, letterSpacing: '-0.02em',
+      fontFamily: 'JetBrains Mono, monospace',
+      position: 'relative', overflow: 'hidden',
+    }}>
+      <div style={{
+        position: 'absolute', inset: 0,
+        backgroundImage: 'radial-gradient(circle at 70% 30%, rgba(255,255,255,0.15), transparent 60%)',
+      }}/>
+      <span style={{ position: 'relative' }}>{initials}</span>
+    </div>
+  );
+}
+
+function OfficeScene() {
+  // Illustrated office scene — desks, monitors, plants, people silhouettes
+  return (
+    <svg viewBox="0 0 640 480" width="100%" style={{ display: 'block', borderRadius: 16 }} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#eef2ff"/>
+          <stop offset="100%" stopColor="#fce7f3"/>
+        </linearGradient>
+        <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#f5f5f7"/>
+          <stop offset="100%" stopColor="#e8e8ec"/>
+        </linearGradient>
+        <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#3dd6f5"/>
+          <stop offset="50%" stopColor="#ff4eb8"/>
+          <stop offset="100%" stopColor="#a257ff"/>
+        </linearGradient>
+      </defs>
+
+      {/* Background wall */}
+      <rect x="0" y="0" width="640" height="320" fill="url(#skyGrad)"/>
+      {/* Floor */}
+      <rect x="0" y="320" width="640" height="160" fill="url(#floorGrad)"/>
+
+      {/* Windows on back wall */}
+      <rect x="40" y="60" width="120" height="160" fill="#fff" stroke="#d4d6dc" strokeWidth="2" rx="4"/>
+      <line x1="100" y1="60" x2="100" y2="220" stroke="#d4d6dc" strokeWidth="2"/>
+      <line x1="40" y1="140" x2="160" y2="140" stroke="#d4d6dc" strokeWidth="2"/>
+
+      <rect x="480" y="60" width="120" height="160" fill="#fff" stroke="#d4d6dc" strokeWidth="2" rx="4"/>
+      <line x1="540" y1="60" x2="540" y2="220" stroke="#d4d6dc" strokeWidth="2"/>
+      <line x1="480" y1="140" x2="600" y2="140" stroke="#d4d6dc" strokeWidth="2"/>
+
+      {/* Whiteboard center back */}
+      <rect x="210" y="80" width="220" height="130" fill="#fff" stroke="#0a0b0f" strokeWidth="2.5" rx="3"/>
+      <path d="M230 110 L270 110 M230 125 L310 125 M230 145 L280 145 M340 110 L400 110 M340 125 L390 125 M340 145 L410 145" stroke="#7c7e88" strokeWidth="1.6" strokeLinecap="round"/>
+      {/* Diagram on whiteboard */}
+      <circle cx="260" cy="175" r="10" fill="none" stroke="#3dd6f5" strokeWidth="2"/>
+      <circle cx="320" cy="175" r="10" fill="none" stroke="#ff4eb8" strokeWidth="2"/>
+      <circle cx="380" cy="175" r="10" fill="none" stroke="#a257ff" strokeWidth="2"/>
+      <line x1="270" y1="175" x2="310" y2="175" stroke="#0a0b0f" strokeWidth="1.5"/>
+      <line x1="330" y1="175" x2="370" y2="175" stroke="#0a0b0f" strokeWidth="1.5"/>
+
+      {/* Plants */}
+      <g transform="translate(20,240)">
+        <rect x="0" y="40" width="40" height="36" fill="#c4a484" rx="3"/>
+        <path d="M20 40 Q5 20 10 0 Q20 10 20 40 Z" fill="#22c55e"/>
+        <path d="M20 40 Q35 15 30 0 Q20 12 20 40 Z" fill="#16a34a"/>
+        <path d="M20 40 Q20 20 20 -5 Q25 15 20 40 Z" fill="#22c55e"/>
+      </g>
+      <g transform="translate(585,240)">
+        <rect x="0" y="40" width="36" height="36" fill="#c4a484" rx="3"/>
+        <path d="M18 40 Q4 15 12 -3 Q18 15 18 40 Z" fill="#16a34a"/>
+        <path d="M18 40 Q32 18 28 0 Q18 16 18 40 Z" fill="#22c55e"/>
+      </g>
+
+      {/* Desk 1 - left, person coding */}
+      <g transform="translate(80,290)">
+        {/* Desk */}
+        <rect x="0" y="70" width="180" height="10" fill="#0a0b0f"/>
+        <rect x="10" y="80" width="6" height="80" fill="#0a0b0f"/>
+        <rect x="164" y="80" width="6" height="80" fill="#0a0b0f"/>
+        {/* Monitor */}
+        <rect x="40" y="10" width="100" height="60" fill="#0a0b0f" rx="4"/>
+        <rect x="44" y="14" width="92" height="52" fill="url(#screenGrad)" rx="2"/>
+        {/* Code lines on screen */}
+        <rect x="50" y="22" width="30" height="3" fill="#fff" opacity="0.85"/>
+        <rect x="50" y="30" width="50" height="3" fill="#fff" opacity="0.6"/>
+        <rect x="55" y="38" width="40" height="3" fill="#fff" opacity="0.7"/>
+        <rect x="55" y="46" width="60" height="3" fill="#fff" opacity="0.5"/>
+        <rect x="50" y="54" width="35" height="3" fill="#fff" opacity="0.75"/>
+        {/* Monitor stand */}
+        <rect x="85" y="70" width="10" height="6" fill="#0a0b0f"/>
+        {/* Person silhouette (back view) */}
+        <circle cx="90" cy="110" r="14" fill="#0a0b0f"/>
+        <path d="M70 145 Q90 120 110 145 L112 165 L68 165 Z" fill="#3dd6f5"/>
+      </g>
+
+      {/* Desk 2 - center, person with laptop */}
+      <g transform="translate(280,310)">
+        <rect x="0" y="60" width="100" height="8" fill="#0a0b0f"/>
+        <rect x="5" y="68" width="5" height="72" fill="#0a0b0f"/>
+        <rect x="90" y="68" width="5" height="72" fill="#0a0b0f"/>
+        {/* Laptop */}
+        <path d="M20 20 L78 20 L82 58 L16 58 Z" fill="#0a0b0f"/>
+        <path d="M24 24 L74 24 L77 55 L21 55 Z" fill="#14161c"/>
+        <rect x="30" y="30" width="40" height="2.5" fill="#3dd6f5" opacity="0.9"/>
+        <rect x="30" y="36" width="28" height="2.5" fill="#ff4eb8" opacity="0.8"/>
+        <rect x="30" y="42" width="34" height="2.5" fill="#a257ff" opacity="0.8"/>
+        <rect x="30" y="48" width="20" height="2.5" fill="#fff" opacity="0.6"/>
+        {/* Person */}
+        <circle cx="50" cy="0" r="13" fill="#0a0b0f"/>
+        <path d="M32 30 Q50 10 68 30 L70 50 L30 50 Z" fill="#ff4eb8"/>
+        {/* Coffee mug */}
+        <rect x="5" y="50" width="10" height="12" fill="#fff" stroke="#0a0b0f" strokeWidth="1.5" rx="1"/>
+        <path d="M15 53 Q19 56 15 59" fill="none" stroke="#0a0b0f" strokeWidth="1.5"/>
+      </g>
+
+      {/* Desk 3 - right, person at desktop */}
+      <g transform="translate(420,290)">
+        <rect x="0" y="70" width="160" height="10" fill="#0a0b0f"/>
+        <rect x="10" y="80" width="6" height="80" fill="#0a0b0f"/>
+        <rect x="144" y="80" width="6" height="80" fill="#0a0b0f"/>
+        {/* Dual monitors */}
+        <rect x="10" y="20" width="70" height="50" fill="#0a0b0f" rx="3"/>
+        <rect x="13" y="23" width="64" height="44" fill="#14161c" rx="2"/>
+        {/* Terminal lines */}
+        <rect x="18" y="29" width="20" height="2" fill="#22c55e"/>
+        <rect x="18" y="35" width="35" height="2" fill="#fff" opacity="0.7"/>
+        <rect x="18" y="41" width="28" height="2" fill="#3dd6f5" opacity="0.8"/>
+        <rect x="18" y="47" width="40" height="2" fill="#fff" opacity="0.5"/>
+        <rect x="18" y="53" width="25" height="2" fill="#ff4eb8" opacity="0.8"/>
+
+        <rect x="85" y="20" width="70" height="50" fill="#0a0b0f" rx="3"/>
+        <rect x="88" y="23" width="64" height="44" fill="url(#screenGrad)" rx="2"/>
+        {/* Design mockup */}
+        <rect x="95" y="30" width="50" height="4" fill="#fff" opacity="0.9"/>
+        <rect x="95" y="40" width="20" height="20" fill="#fff" opacity="0.3" rx="2"/>
+        <rect x="120" y="40" width="25" height="8" fill="#fff" opacity="0.5" rx="1"/>
+        <rect x="120" y="52" width="20" height="8" fill="#fff" opacity="0.4" rx="1"/>
+
+        {/* Person (side view) */}
+        <circle cx="120" cy="105" r="13" fill="#0a0b0f"/>
+        <path d="M100 135 Q120 115 140 135 L142 160 L98 160 Z" fill="#a257ff"/>
+      </g>
+
+      {/* Bifrost logo on wall */}
+      <g transform="translate(300,32)" opacity="0.6">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="url(#screenGrad)" strokeWidth="2.5"/>
+        <path d="M8 16 L24 16 M16 8 L16 24" stroke="url(#screenGrad)" strokeWidth="2"/>
+      </g>
+
+      {/* Ambient dots/particles */}
+      <circle cx="190" cy="50" r="3" fill="#3dd6f5" opacity="0.6"/>
+      <circle cx="450" cy="40" r="3" fill="#ff4eb8" opacity="0.6"/>
+      <circle cx="570" cy="260" r="2" fill="#a257ff" opacity="0.6"/>
+      <circle cx="60" cy="270" r="2" fill="#ff4eb8" opacity="0.5"/>
+    </svg>
+  );
+}
+
+function Team({ lang }) {
+  const t = I18N_ABOUT[lang].team;
+  return (
+    <section id="team" style={{ ...aboutStyles.section, background: 'var(--bg-soft)' }}>
+      <div style={aboutStyles.inner}>
+        <div style={aboutStyles.secEyebrow}>{t.eyebrow}</div>
+
+        <div style={{
+          display: 'grid', gridTemplateColumns: '1.05fr 1fr', gap: 56,
+          alignItems: 'center', marginTop: 14, marginBottom: 72,
+        }}>
+          <div>
+            <h2 style={{ ...aboutStyles.secTitle, marginBottom: 28 }}>{t.title}</h2>
+
+            <div style={{
+              fontSize: 19, color: 'var(--text-2)', lineHeight: 1.7,
+              letterSpacing: '-0.005em',
+            }}>
+              {t.subLines.map((line, i) => (
+                <div key={i} style={{ marginBottom: i < t.subLines.length - 1 ? 6 : 0 }}>{line}</div>
+              ))}
+            </div>
+          </div>
+
+          <div style={{
+            position: 'relative',
+            border: '1px solid var(--border)',
+            borderRadius: 16, overflow: 'hidden',
+            background: '#fff',
+            boxShadow: '0 20px 40px -24px rgba(10, 11, 15, 0.15)',
+          }}>
+            <OfficeScene/>
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
+          {t.members.map((m, i) => (
+            <div key={i} style={{
+              padding: 20, background: '#fff',
+              border: '1px solid var(--border)', borderRadius: 16,
+              display: 'flex', flexDirection: 'column', gap: 16,
+            }}>
+              <TeamAvatar name={m.name} i={i} />
+              <div>
+                <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.01em' }}>{m.name}</div>
+                <div style={{ fontSize: 13, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-3)', marginTop: 2 }}>{m.role}</div>
+              </div>
+              <p style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.55 }}>{m.bio}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Careers ───────────────────────────────────────────────
+function JobCard({ job, cta }) {
+  const [hover, setHover] = React.useState(false);
+  return (
+    <div
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        padding: '24px 28px',
+        background: '#fff',
+        border: '1px solid var(--border)',
+        borderRadius: 14,
+        display: 'grid', gridTemplateColumns: '160px 1fr auto', gap: 32,
+        alignItems: 'center',
+        cursor: 'pointer',
+        transition: 'all .15s',
+        transform: hover ? 'translateY(-2px)' : 'none',
+        boxShadow: hover ? '0 8px 24px -12px rgba(0,0,0,0.12)' : 'none',
+        borderColor: hover ? 'var(--text)' : 'var(--border)',
+      }}
+    >
+      <div>
+        <div style={{
+          display: 'inline-block', padding: '3px 8px',
+          background: 'var(--bg-subtle)', border: '1px solid var(--border)',
+          borderRadius: 4, fontSize: 11, fontFamily: 'JetBrains Mono, monospace',
+          color: 'var(--text-2)', marginBottom: 8,
+        }}>{job.team}</div>
+        <div style={{ fontSize: 12, color: 'var(--text-3)', fontFamily: 'JetBrains Mono, monospace' }}>
+          {job.type} · {job.location}
+        </div>
+      </div>
+      <div>
+        <div style={{ fontSize: 19, fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.01em', marginBottom: 6 }}>{job.title}</div>
+        <div style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.5 }}>{job.desc}</div>
+      </div>
+      <div style={{
+        padding: '10px 18px', fontSize: 13, fontWeight: 600,
+        background: hover ? 'var(--text)' : 'transparent',
+        color: hover ? '#fff' : 'var(--text)',
+        border: '1px solid var(--text)',
+        borderRadius: 10, whiteSpace: 'nowrap',
+        display: 'inline-flex', alignItems: 'center', gap: 6,
+        transition: 'all .15s',
+      }}>
+        {cta}
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      </div>
+    </div>
+  );
+}
+
+function Careers({ lang }) {
+  const t = I18N_ABOUT[lang].careers;
+  const [filter, setFilter] = React.useState(t.filters[0]);
+  const filtered = filter === t.filters[0] ? t.jobs : t.jobs.filter(j => j.team === filter);
+  return (
+    <section id="careers" style={{ ...aboutStyles.section, background: '#fff' }}>
+      <div style={aboutStyles.inner}>
+        <div style={{ marginBottom: 40, maxWidth: 720 }}>
+          <div style={aboutStyles.secEyebrow}>{t.eyebrow}</div>
+          <h2 style={aboutStyles.secTitle}>{t.title}</h2>
+          <p style={aboutStyles.secSub}>{t.sub}</p>
+        </div>
+
+        <div style={{ display: 'flex', gap: 8, marginBottom: 32, flexWrap: 'wrap' }}>
+          {t.filters.map((f, i) => {
+            const active = filter === f;
+            return (
+              <button key={i} onClick={() => setFilter(f)} style={{
+                padding: '8px 16px', fontSize: 13, fontWeight: 500,
+                background: active ? 'var(--text)' : '#fff',
+                color: active ? '#fff' : 'var(--text-2)',
+                border: '1px solid ' + (active ? 'var(--text)' : 'var(--border)'),
+                borderRadius: 8, cursor: 'pointer',
+              }}>{f} <span style={{ color: active ? 'var(--text-dark-3)' : 'var(--text-3)', marginLeft: 4 }}>
+                {f === t.filters[0] ? t.jobs.length : t.jobs.filter(j => j.team === f).length}
+              </span></button>
+            );
+          })}
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {filtered.map((j, i) => <JobCard key={i} job={j} cta={t.cta} />)}
+        </div>
+
+        <div style={{
+          marginTop: 40, padding: '36px 40px',
+          background: 'linear-gradient(135deg, #fafafa 0%, #f0e6ff 100%)',
+          border: '1px solid var(--border)', borderRadius: 16,
+          display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'center', gap: 32,
+        }}>
+          <div>
+            <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.015em', marginBottom: 8 }}>{t.openApp.h}</div>
+            <div style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.55, maxWidth: 640 }}>{t.openApp.p}</div>
+          </div>
+          <button style={{
+            padding: '12px 20px', fontSize: 14, fontWeight: 600,
+            background: 'var(--text)', color: '#fff', border: 'none',
+            borderRadius: 10, cursor: 'pointer',
+            display: 'inline-flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap',
+          }}>
+            {t.openApp.cta}
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Contact block ─────────────────────────────────────────
+function Contact({ lang }) {
+  const t = I18N_ABOUT[lang].contact;
+  return (
+    <section id="contact" style={{
+      padding: '112px 32px', background: 'var(--bg-dark)', color: '#fff',
+      position: 'relative', overflow: 'hidden',
+    }}>
+      <div style={{
+        position: 'absolute', inset: 0,
+        backgroundImage: `linear-gradient(var(--border-dark) 1px, transparent 1px), linear-gradient(90deg, var(--border-dark) 1px, transparent 1px)`,
+        backgroundSize: '56px 56px',
+        maskImage: 'radial-gradient(ellipse 60% 60% at 50% 50%, black 30%, transparent 80%)',
+        WebkitMaskImage: 'radial-gradient(ellipse 60% 60% at 50% 50%, black 30%, transparent 80%)',
+        opacity: 0.4,
+      }}/>
+      <div style={{ position: 'relative', maxWidth: 1000, margin: '0 auto' }}>
+        <div style={{ ...aboutStyles.secEyebrow, color: 'var(--text-dark-3)' }}>{t.eyebrow}</div>
+        <h2 style={{ fontSize: 'clamp(36px, 4.5vw, 56px)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 40 }}>
+          {t.title}
+        </h2>
+        <div style={{
+          display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0,
+          border: '1px solid var(--border-dark-2)', borderRadius: 14, overflow: 'hidden',
+        }}>
+          {t.items.map((it, i) => (
+            <div key={i} style={{
+              padding: '28px 28px',
+              borderRight: i < t.items.length - 1 ? '1px solid var(--border-dark-2)' : 'none',
+              background: 'rgba(255,255,255,0.02)',
+            }}>
+              <div style={{ fontSize: 11, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-dark-3)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10 }}>{it.k}</div>
+              <div style={{ fontSize: 17, fontWeight: 600, color: '#fff', letterSpacing: '-0.01em', wordBreak: 'break-word' }}>{it.v}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+function AboutPage({ lang }) {
+  return (
+    <>
+      <AboutHero lang={lang} />
+      <Mission lang={lang} />
+      <Team lang={lang} />
+      <Careers lang={lang} />
+      <Contact lang={lang} />
+    </>
+  );
+}
+
+
+// Docs page — Stripe/Supabase style
+// Top search bar, left sidebar groups, main content (markdown-style), right TOC, Previous/Next
+
+const docsStyles = {
+  // Top search bar (under the nav)
+  searchBar: {
+    position: 'sticky', top: 56, zIndex: 40,
+    background: '#fff', borderBottom: '1px solid var(--border)',
+    padding: '12px 32px',
+    display: 'flex', alignItems: 'center', gap: 16,
+  },
+  searchInput: {
+    flex: 1, maxWidth: 640,
+    display: 'flex', alignItems: 'center', gap: 10,
+    padding: '9px 14px', background: 'var(--bg-subtle)',
+    border: '1px solid var(--border)', borderRadius: 10,
+    fontSize: 14, color: 'var(--text-3)',
+  },
+  kbd: {
+    padding: '2px 8px', fontSize: 11, fontFamily: 'JetBrains Mono, monospace',
+    background: '#fff', border: '1px solid var(--border)', borderRadius: 6,
+    color: 'var(--text-3)', marginLeft: 'auto',
+  },
+
+  // Layout: sidebar | content | TOC
+  layout: {
+    maxWidth: 1400, margin: '0 auto',
+    display: 'grid', gridTemplateColumns: '260px 1fr 240px',
+    gap: 0,
+    alignItems: 'flex-start',
+  },
+  sidebar: {
+    position: 'sticky', top: 113, alignSelf: 'start',
+    height: 'calc(100vh - 113px)', overflowY: 'auto',
+    padding: '32px 24px 32px 32px',
+    borderRight: '1px solid var(--border)',
+    fontSize: 14,
+  },
+  sidebarGroup: { marginBottom: 28 },
+  sidebarHead: {
+    fontSize: 11, fontFamily: 'JetBrains Mono, monospace',
+    color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.08em',
+    marginBottom: 10, fontWeight: 600,
+  },
+  sidebarItem: (active) => ({
+    display: 'block', padding: '6px 10px',
+    borderRadius: 6,
+    color: active ? 'var(--text)' : 'var(--text-2)',
+    background: active ? 'var(--bg-subtle)' : 'transparent',
+    fontWeight: active ? 600 : 400,
+    cursor: 'pointer', marginBottom: 2,
+    borderLeft: active ? '2px solid var(--text)' : '2px solid transparent',
+    paddingLeft: 12,
+    textDecoration: 'none',
+  }),
+
+  // Content
+  content: {
+    padding: '48px 48px 80px',
+    maxWidth: 820,
+    minWidth: 0,
+  },
+  breadcrumb: {
+    display: 'flex', gap: 8, fontSize: 13, color: 'var(--text-3)',
+    marginBottom: 16,
+  },
+  pageH1: {
+    fontSize: 42, fontWeight: 700, letterSpacing: '-0.025em',
+    lineHeight: 1.1, marginBottom: 14, color: 'var(--text)',
+  },
+  pageSub: { fontSize: 17, color: 'var(--text-2)', lineHeight: 1.55, marginBottom: 48 },
+
+  h2: {
+    fontSize: 26, fontWeight: 700, letterSpacing: '-0.018em',
+    color: 'var(--text)', marginTop: 48, marginBottom: 14,
+    scrollMarginTop: 120,
+  },
+  p: { fontSize: 15, color: 'var(--text-2)', lineHeight: 1.7, marginBottom: 18 },
+
+  codeWrap: {
+    position: 'relative',
+    background: 'var(--bg-dark)', borderRadius: 10,
+    border: '1px solid var(--border-dark)',
+    margin: '18px 0 24px', overflow: 'hidden',
+  },
+  codeHead: {
+    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+    padding: '8px 14px', borderBottom: '1px solid var(--border-dark)',
+    background: '#101218',
+  },
+  codeLang: { fontSize: 11, fontFamily: 'JetBrains Mono, monospace', color: '#6a6d76' },
+  copyBtn: {
+    padding: '4px 10px', fontSize: 11, fontFamily: 'JetBrains Mono, monospace',
+    background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border-dark-2)',
+    color: '#d4d6dc', borderRadius: 5, cursor: 'pointer',
+    display: 'inline-flex', alignItems: 'center', gap: 6,
+  },
+  code: {
+    padding: '16px 18px', fontFamily: 'JetBrains Mono, monospace',
+    fontSize: 13, color: '#d4d6dc', lineHeight: 1.65,
+    whiteSpace: 'pre', overflowX: 'auto',
+  },
+
+  infoList: {
+    border: '1px solid var(--border)', borderRadius: 10,
+    overflow: 'hidden', margin: '18px 0 28px',
+  },
+  infoRow: {
+    display: 'grid', gridTemplateColumns: '200px 1fr',
+    padding: '12px 18px',
+    borderBottom: '1px solid var(--border)',
+    fontSize: 14,
+  },
+  infoKey: { color: 'var(--text-2)', fontWeight: 500 },
+  infoVal: { color: 'var(--text)', fontFamily: 'JetBrains Mono, monospace', fontSize: 13 },
+
+  tip: {
+    padding: '14px 18px', background: 'rgba(162, 87, 255, 0.06)',
+    border: '1px solid rgba(162, 87, 255, 0.18)', borderRadius: 10,
+    fontSize: 14, color: 'var(--text-2)', lineHeight: 1.6,
+    margin: '18px 0 28px',
+    display: 'flex', gap: 12,
+  },
+
+  table: {
+    width: '100%', borderCollapse: 'collapse',
+    margin: '18px 0 28px',
+    fontSize: 14,
+    border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden',
+  },
+  thead: { background: 'var(--bg-subtle)' },
+  th: { padding: '12px 16px', textAlign: 'left', fontWeight: 600, fontSize: 12, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.06em', borderBottom: '1px solid var(--border)' },
+  td: { padding: '14px 16px', color: 'var(--text-2)', borderBottom: '1px solid var(--border)' },
+
+  // Right TOC
+  toc: {
+    position: 'sticky', top: 113, alignSelf: 'start',
+    height: 'calc(100vh - 113px)', overflowY: 'auto',
+    padding: '48px 28px',
+    fontSize: 13,
+  },
+  tocHead: {
+    fontSize: 11, fontFamily: 'JetBrains Mono, monospace',
+    color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.08em',
+    marginBottom: 12, fontWeight: 600,
+  },
+  tocItem: (active) => ({
+    display: 'block', padding: '5px 0',
+    color: active ? 'var(--text)' : 'var(--text-3)',
+    fontWeight: active ? 600 : 400, cursor: 'pointer',
+    textDecoration: 'none',
+    borderLeft: active ? '2px solid var(--text)' : '2px solid var(--border)',
+    paddingLeft: 12,
+  }),
+
+  rightCard: {
+    marginTop: 28,
+    padding: 16, borderRadius: 10,
+    background: 'var(--bg-soft)', border: '1px solid var(--border)',
+  },
+  rightCardH: { fontSize: 13, fontWeight: 700, color: 'var(--text)', marginBottom: 6 },
+  rightCardP: { fontSize: 12, color: 'var(--text-2)', lineHeight: 1.5 },
+
+  // Prev / next
+  prevNext: {
+    display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16,
+    marginTop: 56, paddingTop: 24, borderTop: '1px solid var(--border)',
+  },
+  pnCard: {
+    padding: '16px 18px', border: '1px solid var(--border)', borderRadius: 10,
+    cursor: 'pointer', transition: 'border-color .15s',
+    background: '#fff',
+  },
+  pnLabel: { fontSize: 11, fontFamily: 'JetBrains Mono, monospace', color: 'var(--text-3)', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.06em' },
+  pnTitle: { fontSize: 15, fontWeight: 600, color: 'var(--text)' },
+};
+
+// ─── Sub-components ────────────────────────────────────────
+function CopyBtn({ text }) {
+  const [copied, setCopied] = React.useState(false);
+  return (
+    <button
+      style={docsStyles.copyBtn}
+      onClick={() => {
+        navigator.clipboard && navigator.clipboard.writeText(text);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1500);
+      }}
+    >
+      {copied ? (
+        <>
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          Copied
+        </>
+      ) : (
+        <>
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.2"/><path d="M2 8V2.5C2 2.22 2.22 2 2.5 2H8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>
+          Copy
+        </>
+      )}
+    </button>
+  );
+}
+
+function CodeBlock({ lang = 'bash', code }) {
+  return (
+    <div style={docsStyles.codeWrap}>
+      <div style={docsStyles.codeHead}>
+        <span style={docsStyles.codeLang}>{lang}</span>
+        <CopyBtn text={code} />
+      </div>
+      <pre style={docsStyles.code}>{code}</pre>
+    </div>
+  );
+}
+
+function DocsSearchBar({ lang }) {
+  const t = I18N_DOCS[lang];
+  return (
+    <div style={docsStyles.searchBar}>
+      <div style={docsStyles.searchInput}>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.3"/><path d="M9.5 9.5l3 3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/></svg>
+        <span>{t.searchPlaceholder}</span>
+        <span style={docsStyles.kbd}>{t.kbd}</span>
+      </div>
+    </div>
+  );
+}
+
+function DocsSidebar({ lang }) {
+  const t = I18N_DOCS[lang];
+  return (
+    <aside style={docsStyles.sidebar}>
+      {t.sidebar.map((g, i) => (
+        <div key={i} style={docsStyles.sidebarGroup}>
+          <div style={docsStyles.sidebarHead}>{g.group}</div>
+          {g.items.map((it) => (
+            <a key={it.k} href="#" style={docsStyles.sidebarItem(it.active)}>{it.label}</a>
+          ))}
+        </div>
+      ))}
+    </aside>
+  );
+}
+
+function DocsToc({ lang }) {
+  const t = I18N_DOCS[lang];
+  return (
+    <aside style={docsStyles.toc}>
+      <div style={docsStyles.tocHead}>{t.tocTitle}</div>
+      {t.toc.map((it) => (
+        <a key={it.id} href={`#${it.id}`} style={docsStyles.tocItem(it.active)}>{it.label}</a>
+      ))}
+      <div style={docsStyles.rightCard}>
+        <div style={docsStyles.rightCardH}>{t.rightSidebar.cards[0].h}</div>
+        <div style={docsStyles.rightCardP}>{t.rightSidebar.cards[0].p}</div>
+      </div>
+      <div style={docsStyles.rightCard}>
+        <div style={docsStyles.rightCardH}>{t.rightSidebar.cards[1].h}</div>
+        <div style={docsStyles.rightCardP}>{t.rightSidebar.cards[1].p}</div>
+      </div>
+    </aside>
+  );
+}
+
+function DocsContent({ lang }) {
+  const t = I18N_DOCS[lang];
+  return (
+    <main style={docsStyles.content}>
+      <div style={docsStyles.breadcrumb}>
+        {t.breadcrumb.map((b, i) => (
+          <React.Fragment key={i}>
+            <span style={{ color: i === t.breadcrumb.length - 1 ? 'var(--text)' : 'var(--text-3)' }}>{b}</span>
+            {i < t.breadcrumb.length - 1 && <span>/</span>}
+          </React.Fragment>
+        ))}
+      </div>
+      <h1 style={docsStyles.pageH1}>{t.pageTitle}</h1>
+      <p style={docsStyles.pageSub}>{t.pageSub}</p>
+
+      <h2 id="prereq" style={docsStyles.h2}>{t.sectionPrereq.h}</h2>
+      <p style={docsStyles.p}>{t.sectionPrereq.body}</p>
+      <div style={docsStyles.infoList}>
+        {t.sectionPrereq.list.map((row, i) => (
+          <div key={i} style={{ ...docsStyles.infoRow, borderBottom: i === t.sectionPrereq.list.length - 1 ? 'none' : '1px solid var(--border)' }}>
+            <div style={docsStyles.infoKey}>{row[0]}</div>
+            <div style={docsStyles.infoVal}>{row[1]}</div>
+          </div>
+        ))}
+      </div>
+
+      <h2 id="install" style={docsStyles.h2}>{t.sectionInstall.h}</h2>
+      <p style={docsStyles.p}>{t.sectionInstall.body}</p>
+      <CodeBlock lang="bash" code={t.sectionInstall.code} />
+
+      <h2 id="create" style={docsStyles.h2}>{t.sectionCreate.h}</h2>
+      <p style={docsStyles.p}>{t.sectionCreate.body}</p>
+      <CodeBlock lang="bash" code={t.sectionCreate.code} />
+      <div style={docsStyles.tip}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0, marginTop: 2 }}><circle cx="8" cy="8" r="6.5" stroke="#a257ff" strokeWidth="1.3"/><path d="M8 5v3.5M8 11h0" stroke="#a257ff" strokeWidth="1.5" strokeLinecap="round"/></svg>
+        <span>{t.sectionCreate.tip}</span>
+      </div>
+
+      <h2 id="targets" style={docsStyles.h2}>{t.sectionTargets.h}</h2>
+      <p style={docsStyles.p}>{t.sectionTargets.body}</p>
+      <CodeBlock lang="kotlin" code={t.sectionTargets.code} />
+
+      <h2 id="run" style={docsStyles.h2}>{t.sectionRun.h}</h2>
+      <p style={docsStyles.p}>{t.sectionRun.body}</p>
+      <CodeBlock lang="bash" code={t.sectionRun.code} />
+
+      <h2 id="capabilities" style={docsStyles.h2}>{t.sectionCapabilities.h}</h2>
+      <p style={docsStyles.p}>{t.sectionCapabilities.body}</p>
+      <table style={docsStyles.table}>
+        <thead style={docsStyles.thead}>
+          <tr>
+            {t.sectionCapabilities.tableHead.map((h, i) => <th key={i} style={docsStyles.th}>{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {t.sectionCapabilities.tableRows.map((r, i) => (
+            <tr key={i}>
+              <td style={{ ...docsStyles.td, fontWeight: 600, color: 'var(--text)', borderBottom: i === t.sectionCapabilities.tableRows.length - 1 ? 'none' : '1px solid var(--border)' }}>{r[0]}</td>
+              <td style={{ ...docsStyles.td, fontFamily: 'JetBrains Mono, monospace', fontSize: 13, borderBottom: i === t.sectionCapabilities.tableRows.length - 1 ? 'none' : '1px solid var(--border)' }}>{r[1]}</td>
+              <td style={{ ...docsStyles.td, fontFamily: 'JetBrains Mono, monospace', fontSize: 13, borderBottom: i === t.sectionCapabilities.tableRows.length - 1 ? 'none' : '1px solid var(--border)' }}>{r[2]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div style={docsStyles.prevNext}>
+        <div style={{ ...docsStyles.pnCard, textAlign: 'left' }}>
+          <div style={docsStyles.pnLabel}>← {t.prevNext.prev.label}</div>
+          <div style={docsStyles.pnTitle}>{t.prevNext.prev.title}</div>
+        </div>
+        <div style={{ ...docsStyles.pnCard, textAlign: 'right' }}>
+          <div style={docsStyles.pnLabel}>{t.prevNext.next.label} →</div>
+          <div style={docsStyles.pnTitle}>{t.prevNext.next.title}</div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+
+function DocsPage({ lang }) {
+  return (
+    <>
+      <DocsSearchBar lang={lang} />
+      <div style={docsStyles.layout}>
+        <DocsSidebar lang={lang} />
+        <DocsContent lang={lang} />
+        <DocsToc lang={lang} />
+      </div>
+    </>
+  );
+}
+
+
+
+function HomePage({ lang }) {
+  return (
+    <>
+      <Hero lang={lang} />
+      <Features lang={lang} layout="grid" />
+      <Partners lang={lang} />
+      <Stats lang={lang} />
+      <Community lang={lang} />
+    </>
+  );
+}
+
+function AppShell() {
+  const getPage = () => {
+    const h = window.location.hash.slice(1);
+    return ['home','products','about','docs'].includes(h) ? h : 'home';
+  };
+  const [page, setPage] = React.useState(getPage);
+  const [lang, setLang] = React.useState('zh');
+
+  React.useEffect(() => {
+    const onHash = () => {
+      setPage(getPage());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  const activeNav = page === 'home' ? undefined : page;
+
+  return (
+    <>
+      <NavBar dark={page === 'home'} lang={lang} setLang={setLang} active={activeNav} />
+      {page === 'home' && <HomePage lang={lang} />}
+      {page === 'products' && <ProductsPage lang={lang} />}
+      {page === 'about' && <AboutPage lang={lang} />}
+      {page === 'docs' && <DocsPage lang={lang} />}
+      <Footer lang={lang} />
+    </>
+  );
+}
+
+window.__resources = {
+  logoLight: 'data:image/png;base64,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',
+  mark: 'data:image/png;base64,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',
+  logoFull: 'data:image/png;base64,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',
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<AppShell />);
+
+  </script>
+</body>
+</html>
